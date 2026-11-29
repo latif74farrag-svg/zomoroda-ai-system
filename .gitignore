@@ -4,6 +4,9 @@ node_modules/
 
 # Sessions & WhatsApp Auth
 whatsapp_auth/
+whatsapp_session/
+*_session/
+*_session_*/
 .wwebjs_auth/
 .wwebjs_cache/
 facebook_browser_session/
