@@ -17,11 +17,13 @@ try {
 
 const LOG_FILE = path.join(__dirname, '..', 'facebook_autopilot_log.json');
 
-// إعدادات التوقيت والفواصل
+const timing = require('../utils/timing');
+
+// إعدادات التوقيت والفواصل (مستمدة من القواعد الثابتة في config/timing.json)
 const CONFIG = {
-    // ساعات النشر المسموحة (من 10 صباحاً إلى 10 مساءً)
-    startHour: 10,
-    endHour: 22,
+    // ساعات النشر المسموحة (من 12 ظهراً إلى 1 صباحاً)
+    startHour: timing.config.SOCIAL.POST_HOURS.from,
+    endHour: timing.config.SOCIAL.POST_HOURS.to,
     // الفاصل بين دورات الفحص (كل 10 دقائق يفحص هل حان موعد النشر)
     checkIntervalMinutes: 10,
     // الفاصل الأدنى بين منشور وآخر على نفس الصفحة (مثلاً كل 4 ساعات)
@@ -108,8 +110,7 @@ function saveLog(log) {
 }
 
 function isWithinPublishHours() {
-    const currentHour = new Date().getHours();
-    return currentHour >= CONFIG.startHour && currentHour < CONFIG.endHour;
+    return timing.isSocialPostingHours();
 }
 
 function getNextPostForPage(pageId, pool, history) {

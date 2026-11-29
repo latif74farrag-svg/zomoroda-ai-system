@@ -974,9 +974,17 @@ const platform = args.includes('--whatsapp') ? 'whatsapp' : 'facebook';
                     }
 
                     if (i < batchTarget.length - 1 && totalPublishedThisSession < MAX_SESSION_BATCH) {
-                        const waitSeconds = getRandomInt(90, 180); // 1.5 إلى 3 دقائق بين المجموعات لحماية الحساب
-                        console.log(`⏱️ فاصل أمان متغيّر: ${waitSeconds} ثانية (~${Math.round(waitSeconds / 60)} دقيقة) قبل المجموعة التالية...`);
-                        await sleep(waitSeconds * 1000);
+                        const timing = require('../utils/timing');
+                        if (totalPublishedThisSession > 0 && totalPublishedThisSession % timing.config.SOCIAL.BREAK_AFTER === 0) {
+                            const pauseMs = timing.getSocialBatchPause();
+                            console.log(`⏸️ استراحة أمان بعد ${timing.config.SOCIAL.BREAK_AFTER} منشورات: انتظار ${Math.round(pauseMs / 60000)} دقيقة...`);
+                            await sleep(pauseMs);
+                        } else {
+                            const delayMs = timing.getSocialDelay();
+                            const waitSeconds = Math.round(delayMs / 1000);
+                            console.log(`⏱️ فاصل أمان متغيّر: ${waitSeconds} ثانية (~${Math.round(waitSeconds / 60)} دقيقة) قبل المجموعة التالية...`);
+                            await sleep(delayMs);
+                        }
                     }
                 }
             }

@@ -1,0 +1,20 @@
+{
+  "WHATSAPP": {
+    "WORK_HOURS": { "from": 10, "to": 18 },
+    "INTERVAL_WORK": { "minSec": 120, "maxSec": 300 },
+    "INTERVAL_OFF":  { "minSec": 120, "maxSec": 480 },
+    "BREAK_AFTER": 5,
+    "BREAK_DURATION": { "minSec": 1200, "maxSec": 1800 }
+  },
+  "SOCIAL": {
+    "POST_HOURS": { "from": 12, "to": 25 },
+    "INTERVAL": { "minSec": 120, "maxSec": 300 },
+    "BREAK_AFTER": 5,
+    "BREAK_DURATION": { "minSec": 1200, "maxSec": 1800 }
+  },
+  "AUTO_REPLY": {
+    "WORK_HOURS": { "from": 10, "to": 18 },
+    "INTERVAL_WORK": { "minSec": 60, "maxSec": 300 },
+    "INTERVAL_OFF":  { "minSec": 120, "maxSec": 480 }
+  }
+}
