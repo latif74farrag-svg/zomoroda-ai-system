@@ -1,7 +1,29 @@
 const XLSX = require('xlsx');
 const fs = require('fs');
+const path = require('path');
+const timing = require('./utils/timing');
 // إصلاح الربط مع خدمة الواتساب دون تغيير باقي المنطق
 const { client, formatWhatsAppNumber } = require('./whatsapp_service');
+
+let whatsappTemplates = {};
+try {
+    whatsappTemplates = JSON.parse(fs.readFileSync(path.join(__dirname, 'config', 'whatsapp_templates.json'), 'utf8'));
+} catch (_) {}
+const campaignTemplateCursor = new Map();
+const CATEGORY_TO_TEMPLATE_KEY = {
+    'salon': 'beauty_spa',
+    'فنادق': 'hotels_restaurants',
+    'توزيع': 'companies',
+};
+
+function nextCampaignMessage(categoryKey, fallbackMessage) {
+    const tplKey = CATEGORY_TO_TEMPLATE_KEY[categoryKey];
+    const list = tplKey && whatsappTemplates[tplKey];
+    if (!Array.isArray(list) || list.length === 0) return fallbackMessage;
+    const idx = campaignTemplateCursor.get(tplKey) || 0;
+    campaignTemplateCursor.set(tplKey, (idx + 1) % list.length);
+    return list[idx];
+}
 
 // ==========================================
 // 1. خريطة الفئات والكتالوجات والأسعار ومحاكاة حاسبة الكميات
@@ -108,16 +130,16 @@ async function runCampaign(excelFilePath) {
         if (blacklist.includes(chatId)) continue;
         if (contactedList.includes(chatId)) continue;
 
-        const currentHour = new Date().getHours();
-        if (currentHour < 9 || currentHour >= 19) {
-            console.log(`⏰ خارج أوقات العمل الرسمية. توقف الإرسال.`);
+        if (!timing.isWhatsAppWorkingHours()) {
+            console.log(`⏰ خارج مواعيد عمل الواتساب (10:00 ص - 6:00 م). توقف الإرسال.`);
             break;
         }
 
         try {
             const isRegistered = await client.isRegisteredUser(chatId);
             if (isRegistered) {
-                await client.sendMessage(chatId, initialWelcomeMessage);
+                const messageBody = nextCampaignMessage(matchedCategoryKey, initialWelcomeMessage);
+                await client.sendMessage(chatId, messageBody);
                 console.log(`✅ [السطر ${i + 1}] تم إرسال الرسالة الترحيبية إلى: ${chatId}`);
 
                 contactedList.push(chatId);
@@ -133,14 +155,15 @@ async function runCampaign(excelFilePath) {
                 });
                 saveStoredData(STAGE_LOG_FILE, stages);
 
-                if (sentCountInBatch % 5 === 0) {
-                    const restMins = Math.floor(Math.random() * (10 - 8 + 1)) + 8;
-                    console.log(`☕ استراحة أمان لحماية الرقم لمدة ${restMins} دقائق...`);
-                    await new Promise(resolve => setTimeout(resolve, restMins * 60 * 1000));
+                const batchSize = timing.config.WHATSAPP.BREAK_AFTER;
+                if (sentCountInBatch % batchSize === 0) {
+                    const restMs = timing.getWhatsAppBatchPause();
+                    console.log(`☕ استراحة أمان لحماية الرقم لمدة ${Math.round(restMs / 60000)} دقيقة بعد ${batchSize} رسائل...`);
+                    await new Promise(resolve => setTimeout(resolve, restMs));
                 } else {
-                    const delayMins = Math.floor(Math.random() * (5 - 1 + 1)) + 1;
-                    console.log(`⏳ انتظار ${delayMins} دقيقة قبل الرسالة التالية...`);
-                    await new Promise(resolve => setTimeout(resolve, delayMins * 60 * 1000));
+                    const delayMs = timing.getWhatsAppDelay();
+                    console.log(`⏳ انتظار ${Math.round(delayMs / 1000)} ثانية قبل الرسالة التالية...`);
+                    await new Promise(resolve => setTimeout(resolve, delayMs));
                 }
             }
         } catch (err) {

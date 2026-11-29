@@ -5,6 +5,7 @@ const qrcode = require('qrcode-terminal');
 const { getCatalogText } = require('./products_config');
 
 const fs = require('fs');
+const path = require('path');
 const timing = require('./utils/timing');
 const templatesPath = path.join(__dirname, 'config', 'whatsapp_templates.json');
 let templates = {};
@@ -12,6 +13,27 @@ try {
   templates = JSON.parse(fs.readFileSync(templatesPath, 'utf8'));
 } catch (e) {
   console.error('⚠️ لا يمكن قراءة ملفات القوالب:', e.message);
+}
+
+const templateCursor = new Map();
+const CATEGORY_TEMPLATE_MAP = {
+  moms: 'moms_housewives',
+  moms_housewives: 'moms_housewives',
+  hotels: 'hotels_restaurants',
+  hotels_restaurants: 'hotels_restaurants',
+  salon: 'beauty_spa',
+  salons: 'beauty_spa',
+  beauty_spa: 'beauty_spa',
+  companies: 'companies',
+};
+
+function getTemplate(category = 'moms_housewives') {
+  const key = CATEGORY_TEMPLATE_MAP[category] || category;
+  const list = templates[key];
+  if (!Array.isArray(list) || list.length === 0) return null;
+  const idx = templateCursor.get(key) || 0;
+  templateCursor.set(key, (idx + 1) % list.length);
+  return list[idx];
 }
 
 const client = new Client({
@@ -76,6 +98,12 @@ function startOutboxLoop() {
   heartbeat();
   (async function loop() {
     for (;;) {
+      if (!timing.isWhatsAppWorkingHours()) {
+        const waitMs = timing.msUntilWhatsAppWindow();
+        console.log(`⏰ خارج مواعيد عمل الواتساب (10:00 ص - 6:00 م). الانتظار ${Math.round(waitMs / 60000)} دقيقة حتى 10:00 ص...`);
+        await sleep(Math.min(waitMs, 15 * 60 * 1000));
+        continue;
+      }
       if (sentCount >= DAILY_LIMIT) {
         console.log('⚠️ تم الوصول إلى الحد اليومي للرسائل (30). إيقاف الإرسال مؤقتًا.');
         await sleep(60 * 60 * 1000); // wait 1 hour before rechecking
@@ -96,16 +124,6 @@ function startOutboxLoop() {
       }
     }
   })();
-}
-    setInterval(heartbeat, 60 * 1000);
-    heartbeat();
-    (async function loop() {
-        for (;;) {
-            const result = await sendFromOutbox();
-            if (result.status === 'sent') { sentCount++; console.log(`✅ [رسالة رقم ${sentCount}] أُرسلت من الصادر.`); }
-            await sleep(result.status === 'sent' ? 2000 : 15000);
-        }
-    })();
 }
 
 client.on('qr', qr => {
@@ -147,8 +165,8 @@ client.on('message', async msg => {
         let category = 'retail';
         if (/صيدلية|صيدليه|دكتور|وكيل/i.test(userText)) category = 'pharmacy';
         else if (/فندق|منتجع|توريدات/i.test(userText)) category = 'hotels';
-        await sleep(timing.getWhatsAppDelay());
-      await msg.reply(getCatalogText(category));
+        await sleep(timing.getAutoReplyDelay());
+        await msg.reply(getCatalogText(category));
         return;
     }
     if (/عمل|أونلاين|دخل|شغل|ماميز|مندوبة|عمولة|من البيت/i.test(userText)) {

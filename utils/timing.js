@@ -87,6 +87,18 @@ function msUntilSocialWindow(date = new Date()) {
   return next.getTime() - date.getTime();
 }
 
+/** Milliseconds until the next WhatsApp working window opens (10:00 AM) */
+function msUntilWhatsAppWindow(date = new Date()) {
+  if (isWhatsAppWorkingHours(date)) return 0;
+  const { from } = timingConfig.WHATSAPP.WORK_HOURS;
+  const next = new Date(date);
+  next.setHours(from, 0, 5, 0);
+  if (next <= date) {
+    next.setDate(next.getDate() + 1);
+  }
+  return next.getTime() - date.getTime();
+}
+
 module.exports = {
   isHourInRange,
   isWhatsAppWorkingHours,
@@ -98,5 +110,6 @@ module.exports = {
   getSocialBatchPause,
   getAutoReplyDelay,
   msUntilSocialWindow,
+  msUntilWhatsAppWindow,
   config: timingConfig,
 };

@@ -61,3 +61,17 @@ test('human social reply enforces sector isolation and non-repeating phrasing', 
   const second = buildHumanReply({ incomingText: 'عايزة تفاصيل الشغل من البيت', senderName: 'سارة' });
   assert.notEqual(first, second, 'consecutive human replies should vary');
 });
+
+test('WhatsApp delay, 20-30 min batch pause after 5 messages, and 10 AM window wait', () => {
+  const workDate = new Date('2026-11-29T12:00:00');
+  const offDate = new Date('2026-11-29T20:00:00');
+  assert.equal(timing.config.WHATSAPP.BREAK_AFTER, 5);
+  assert.equal(timing.msUntilWhatsAppWindow(workDate), 0);
+  assert.ok(timing.msUntilWhatsAppWindow(offDate) > 0);
+  for (let i = 0; i < 50; i++) {
+    const delay = timing.getWhatsAppDelay(workDate);
+    assert.ok(delay >= 120000 && delay <= 300000, `WhatsApp delay out of range: ${delay}`);
+    const pause = timing.getWhatsAppBatchPause();
+    assert.ok(pause >= 1200000 && pause <= 1800000, `WhatsApp pause out of range: ${pause}`);
+  }
+});
