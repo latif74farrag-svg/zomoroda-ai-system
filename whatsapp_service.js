@@ -5,7 +5,7 @@ const qrcode = require('qrcode-terminal');
 const { getCatalogText } = require('./products_config');
 
 const fs = require('fs');
-const path = require('path');
+const timing = require('./utils/timing');
 const templatesPath = path.join(__dirname, 'config', 'whatsapp_templates.json');
 let templates = {};
 try {
@@ -57,23 +57,17 @@ async function sendFromOutbox() {
     }
 }
 function startOutboxLoop() {
+  const timing = require('./utils/timing');
   const DAILY_LIMIT = 30;
-  const BATCH_SIZE = 5;
-  const BATCH_PAUSE_MIN = 20 * 60 * 1000; // 20 min
-  const BATCH_PAUSE_MAX = 30 * 60 * 1000; // 30 min
+  const BATCH_SIZE = timing.config.WHATSAPP.BREAK_AFTER;
+  // pause duration will be obtained from timing helper
 
   function getRandomDelay() {
-    const now = new Date();
-    const hour = now.getHours();
-    const isWorking = hour >= 9 && hour < 18 && now.getDay() !== 5; // exclude Friday (index 5)
-    const minSec = isWorking ? 60 : 120; // 1-2 min in sec
-    const maxSec = isWorking ? 300 : 480; // 5-8 min in sec
-    const sec = Math.floor(Math.random() * (maxSec - minSec + 1)) + minSec;
-    return sec * 1000;
+    return timing.getWhatsAppDelay();
   }
 
   async function pauseBatch() {
-    const pause = Math.floor(Math.random() * (BATCH_PAUSE_MAX - BATCH_PAUSE_MIN + 1)) + BATCH_PAUSE_MIN;
+    const pause = timing.getWhatsAppBatchPause();
     console.log(`⏸️ استراحة بعد ${BATCH_SIZE} رسالة، الانتظار لمدة ${Math.round(pause / 60000)} دقيقة`);
     await sleep(pause);
   }
@@ -153,7 +147,8 @@ client.on('message', async msg => {
         let category = 'retail';
         if (/صيدلية|صيدليه|دكتور|وكيل/i.test(userText)) category = 'pharmacy';
         else if (/فندق|منتجع|توريدات/i.test(userText)) category = 'hotels';
-        await msg.reply(getCatalogText(category));
+        await sleep(timing.getWhatsAppDelay());
+      await msg.reply(getCatalogText(category));
         return;
     }
     if (/عمل|أونلاين|دخل|شغل|ماميز|مندوبة|عمولة|من البيت/i.test(userText)) {
