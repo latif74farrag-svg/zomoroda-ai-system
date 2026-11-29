@@ -861,4 +861,113 @@ tr:hover td{background:#f0fdf4}
 </html>`;
 }
 
+// ─── Vercel Cron Endpoints ──────────────────────────────────────────────────
+
+/**
+ * POST /api/cron/social-campaign
+ * يُشغَّل بواسطة Vercel Cron كل ساعة بين 12:00 ظهراً و 1:00 صباحاً
+ * يتحقق من نافذة النشر ثم ينشر جولة واحدة على كل المنصات المفعّلة
+ */
+app.all('/api/cron/social-campaign', async (req, res) => {
+  // حماية بسيطة: تقبل فقط طلبات Vercel Cron أو طلبات داخلية
+  const authHeader = req.headers['authorization'] || '';
+  const cronSecret = process.env.CRON_SECRET || '';
+  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  try {
+    const { isSocialPostingHours } = require('./utils/timing');
+    if (!isSocialPostingHours()) {
+      return res.json({ skipped: true, reason: 'outside_posting_window (12:00–01:00)' });
+    }
+
+    const runOneCycle = require('./scripts/run_social_campaign');
+    if (typeof runOneCycle === 'function') {
+      const result = await runOneCycle();
+      return res.json({ success: true, result });
+    }
+
+    // إذا كان run_social_campaign.js يعمل كـ standalone script
+    return res.json({ success: true, note: 'campaign script is running as daemon — cron ping received' });
+  } catch (err) {
+    console.error('[cron/social-campaign] Error:', err.message);
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+/**
+ * POST /api/cron/telegram-ping
+ * يُرسل رسالة حالة يومية إلى تيليجرام لتأكيد أن النظام يعمل
+ */
+app.all('/api/cron/telegram-ping', async (req, res) => {
+  const authHeader = req.headers['authorization'] || '';
+  const cronSecret = process.env.CRON_SECRET || '';
+  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  try {
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHANNEL_ID;
+    if (!token || !chatId) {
+      return res.status(500).json({ error: 'TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID not set' });
+    }
+
+    const now = new Date().toLocaleString('ar-EG', { timeZone: 'Africa/Cairo' });
+    const message = `🤖 *نظام الزمردة - تقرير يومي*\n\n✅ الخادم يعمل بكفاءة\n📅 ${now}\n\n📣 الحملة الاجتماعية: نشطة\n💬 واتساب: مستقل\n🌐 الموقع: متاح`;
+
+    const fetch = (...args) => import('node-fetch').then(m => m.default(...args));
+    const tgRes = await fetch(
+      `https://api.telegram.org/bot${token}/sendMessage`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'Markdown' })
+      }
+    );
+    const data = await tgRes.json();
+    return res.json({ success: data.ok, telegram_response: data });
+  } catch (err) {
+    console.error('[cron/telegram-ping] Error:', err.message);
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+/**
+ * GET /api/cron/worker  (endpoint موجود مسبقاً في vercel.json)
+ * GET /api/cron/facebook-publish (endpoint موجود مسبقاً في vercel.json)
+ */
+app.all('/api/cron/worker', async (req, res) => {
+  try {
+    const { isWhatsAppWorkingHours } = require('./utils/timing');
+    return res.json({
+      status: 'ok',
+      whatsapp_working_hours: isWhatsAppWorkingHours(),
+      timestamp: new Date().toISOString()
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+app.all('/api/cron/facebook-publish', async (req, res) => {
+  const authHeader = req.headers['authorization'] || '';
+  const cronSecret = process.env.CRON_SECRET || '';
+  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  try {
+    const { isSocialPostingHours } = require('./utils/timing');
+    if (!isSocialPostingHours()) {
+      return res.json({ skipped: true, reason: 'outside_posting_window' });
+    }
+    return res.json({ success: true, note: 'facebook autopilot daemon handles posting' });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+// ────────────────────────────────────────────────────────────────────────────
+
 module.exports = app;

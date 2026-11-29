@@ -10,15 +10,21 @@
           "assets/**",
           "views/**",
           "lib/**",
+          "config/**",
+          "utils/**",
           "scripts/whacka_products.json",
-          "scripts/store_product_images.json"
+          "scripts/store_product_images.json",
+          "scripts/run_social_campaign.js"
         ]
       }
     }
   ],
   "routes": [{ "src": "/(.*)", "dest": "server.js" }],
   "crons": [
-    { "path": "/api/cron/worker", "schedule": "0 7 * * *" },
-    { "path": "/api/cron/facebook-publish", "schedule": "0 8 * * *" }
+    { "path": "/api/cron/worker",            "schedule": "0 7 * * *"    },
+    { "path": "/api/cron/facebook-publish",  "schedule": "0 8 * * *"    },
+    { "path": "/api/cron/social-campaign",   "schedule": "0 10-23 * * *" },
+    { "path": "/api/cron/social-campaign",   "schedule": "0 0 * * *"    },
+    { "path": "/api/cron/telegram-ping",     "schedule": "0 9 * * *"    }
   ]
 }
