@@ -129,35 +129,89 @@ async function rotateBiweeklyOffers(products, state, { dryRun = false } = {}) {
   return { rotated: true, removed, created, nextCursor: state.offerCursor };
 }
 
+async function ensureAuthenticated() {
+  if (process.env.ELSUPPLIER_TOKEN) {
+    try {
+      await elsupplier.fetchAllProducts({ token: process.env.ELSUPPLIER_TOKEN });
+      return {
+        token: process.env.ELSUPPLIER_TOKEN,
+        supplierId: Number(process.env.ELSUPPLIER_SUPPLIER_ID || 23015),
+      };
+    } catch (err) {
+      if (!String(err.message).includes('(401)')) throw err;
+      console.warn('⚠️ توكن ELSUPPLIER_TOKEN الحالي غير صالح أو منتهي الصلاحية (401).');
+    }
+  }
+
+  if (process.env.ELSUPPLIER_EMAIL && process.env.ELSUPPLIER_PASSWORD) {
+    const auth = await elsupplier.loginWithCredentials(
+      process.env.ELSUPPLIER_EMAIL,
+      process.env.ELSUPPLIER_PASSWORD
+    );
+    process.env.ELSUPPLIER_TOKEN = auth.token;
+    if (auth.supplier?.id) {
+      process.env.ELSUPPLIER_SUPPLIER_ID = String(auth.supplier.id);
+    }
+    console.log(`🔑 تم تسجيل الدخول بنجاح لحساب ElSupplier (${auth.supplier?.company_name || auth.supplier?.id || 'supplier'})`);
+    return {
+      token: auth.token,
+      supplierId: Number(auth.supplier?.id || process.env.ELSUPPLIER_SUPPLIER_ID || 23015),
+    };
+  }
+
+  throw new Error('ELSUPPLIER_TOKEN منتهي أو غير مكتمل (401 Unauthenticated)، ولم يتم ضبط ELSUPPLIER_EMAIL / ELSUPPLIER_PASSWORD');
+}
+
 /**
  * فحص رسائل العملاء على ElSupplier والرد أو التنبيه
  */
-async function handleInboundChats(hypermarketItems, state, { dryRun = false } = {}) {
-  const chatsRes = await elsupplier.fetchUserChats();
-  const chats = chatsRes?.data?.List || chatsRes?.data?.chats || chatsRes?.data || [];
+async function handleInboundChats(hypermarketItems, state, { dryRun = false, supplierId = 23015 } = {}) {
+  const chatsRes = await elsupplier.fetchUserChats(supplierId);
+  const chats = chatsRes?.data?.user_chats || chatsRes?.data?.List || chatsRes?.data?.chats || [];
   if (!Array.isArray(chats) || chats.length === 0) {
     console.log('💬 لا توجد محادثات عملاء جديدة على ElSupplier.');
     return { checked: 0, replied: 0 };
   }
 
+  if (!Array.isArray(state.repliedChatIds)) state.repliedChatIds = [];
   let replied = 0;
+
   for (const chat of chats) {
-    if (chat.lastSendMessageSupplier === true) continue;
-    const chatId = chat.id || chat.chat_id || chat.user_id;
-    const msgText = chat.last_message || chat.message || '';
-    const senderName = chat.user_name || chat.name || '';
-    if (!chatId || !msgText) continue;
+    const customerId = chat.user?.id || chat.user_id || chat.id;
+    const senderName = chat.user?.user_name || chat.user?.companyName || chat.user?.company_name || chat.user_name || chat.name || '';
+    const msgText = chat.lastMessageToShow || chat.last_message || chat.message || '';
+    const msgDate = chat.date || '';
+    const dedupeKey = `${customerId}:${msgDate}:${msgText.slice(0, 40)}`;
+    if (!customerId || !msgText) continue;
+
+    // التحقق من آخر رسالة في المحادثة للتأكد أنها من العميل وليست من المورد
+    let lastFromUser = chat.unseenMessagesCheck !== 1;
+    try {
+      const threadRes = await elsupplier.fetchUserChatMessages(customerId);
+      const msgs = threadRes?.data?.user_chat;
+      if (Array.isArray(msgs) && msgs.length > 0) {
+        const latest = msgs[msgs.length - 1];
+        lastFromUser = latest.from === 'User';
+      }
+    } catch {
+      // Fallback to unseenMessagesCheck if thread fetch fails
+    }
+
+    if (!lastFromUser) continue;
+    if (state.repliedChatIds.includes(dedupeKey)) continue;
 
     const reply = elsupplier.draftCustomerReply(msgText, { senderName, hypermarketItems });
     if (process.env.ELSUPPLIER_AUTO_REPLY === 'true' && !dryRun) {
-      await elsupplier.sendChatMessage(chatId, reply);
+      await elsupplier.sendChatMessage(customerId, reply);
+      state.repliedChatIds.push(dedupeKey);
       replied++;
-      console.log(`💬 تم الرد التلقائي على العميل (${senderName || chatId})`);
+      console.log(`💬 تم الرد التلقائي على العميل (${senderName || customerId})`);
     } else {
-      console.log(`📩 رسالة بانتظار المراجعة من (${senderName || chatId}): "${msgText.slice(0, 60)}"`);
+      console.log(`📩 رسالة بانتظار المراجعة من (${senderName || customerId}): "${msgText.slice(0, 60)}"`);
       await notifyTelegram(
-        `📩 *رسالة جديدة على ElSupplier*\nالعميل: ${senderName || chatId}\nالرسالة: ${msgText}\n\n*الرد المقترح:*\n${reply}`
+        `📩 *رسالة جديدة على ElSupplier*\nالعميل: ${senderName || customerId}\nالرسالة: ${msgText}\n\n*الرد المقترح:*\n${reply}`
       );
+      state.repliedChatIds.push(dedupeKey);
     }
   }
   return { checked: chats.length, replied };
@@ -182,11 +236,12 @@ async function runCycle({ dryRun = false } = {}) {
     return { mode: 'plan', missingCount: missingCatalog.length };
   }
 
+  const { supplierId } = await ensureAuthenticated();
   const products = await elsupplier.fetchAllProducts();
   console.log(`📦 إجمالي المنتجات الحالية على المنصة: ${products.length}`);
 
   const offerResult = await rotateBiweeklyOffers(products, state, { dryRun });
-  const chatResult = await handleInboundChats(hypermarketItems, state, { dryRun });
+  const chatResult = await handleInboundChats(hypermarketItems, state, { dryRun, supplierId });
 
   state.lastCheckedAt = new Date().toISOString();
   saveState(state);

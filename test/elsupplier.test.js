@@ -116,3 +116,22 @@ test('addPromotion posts exact ElSupplier schema { productId, price, current_pri
     minimum_quantity: 1,
   });
 });
+
+test('removePromotion posts FormData with promotionId and sendChatMessage posts { userId, message }', async () => {
+  const calls = [];
+  const mockFetch = async (url, init) => {
+    calls.push({ url, method: init.method, body: init.body });
+    return { ok: true, json: async () => ({ code: 200, message: 'ok' }) };
+  };
+
+  await elsupplier.removePromotion(1945, { token: 'test-token', fetcher: mockFetch });
+  assert.equal(calls[0].method, 'POST');
+  assert.match(calls[0].url, /\/products\/delete\/promotion$/);
+  assert.ok(calls[0].body instanceof FormData);
+  assert.equal(calls[0].body.get('promotionId'), '1945');
+
+  await elsupplier.sendChatMessage(555, 'مرحباً', { token: 'test-token', fetcher: mockFetch });
+  assert.equal(calls[1].method, 'POST');
+  assert.match(calls[1].url, /\/reports\/sendMessage$/);
+  assert.deepEqual(JSON.parse(calls[1].body), { userId: 555, message: 'مرحباً' });
+});
