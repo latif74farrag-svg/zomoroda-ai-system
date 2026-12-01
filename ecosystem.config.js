@@ -73,6 +73,18 @@ module.exports = {
       env: {
         NODE_ENV: "production"
       }
+    },
+    {
+      name: "zomoroda-social",
+      script: "./scripts/run_social_campaign.js",
+      exec_mode: "fork",
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: "200M",
+      env: {
+        NODE_ENV: "production"
+      }
     }
   ]
 };
