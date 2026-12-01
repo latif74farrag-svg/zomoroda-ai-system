@@ -827,12 +827,18 @@ function checkEligibility(chatId, contactedMap, blacklist) {
 
 function cleanPhone(raw) {
     if (!raw) return null;
-    let s = String(raw).replace(/\D/g, '');
+    const rawStr = String(raw).trim();
+    // إذا احتوت الخلية على أكثر من رقم مفصول بشرطة أو سلاش أو مسافة، نستخرج أول رقم موبايل مصري صحيح أولاً
+    const mobileMatch = rawStr.match(/(?:^|\D)(?:\+?2)?(01[0125]\d{8})(?!\d)/);
+    if (mobileMatch) return '2' + mobileMatch[1] + '@c.us';
+
+    let s = rawStr.replace(/\D/g, '');
     if (s.startsWith('002')) s = s.slice(3);
     if (s.startsWith('20') && s.length === 12) return s + '@c.us';
     if (s.startsWith('01') && s.length === 11) return '2' + s + '@c.us';
     if (s.startsWith('1') && s.length === 10) return '20' + s + '@c.us';
-    if (s.length >= 10) return (s.startsWith('20') ? s : '20' + s) + '@c.us';
+    // تجنب دمج عدة أرقام طويلة (> 15 رقم) لأنها تسبب أخطاء وتوقفاً في المتصفح
+    if (s.length >= 10 && s.length <= 15) return (s.startsWith('20') ? s : '20' + s) + '@c.us';
     return null;
 }
 
@@ -1242,15 +1248,26 @@ async function startHotelsSuppliesCampaign() {
     console.log(`\n🎉 اكتملت حملة الفنادق والتوريدات بالكامل! إجمالي المرسل في هذه الجلسة: ${sentInSession}`);
 }
 
-process.on('unhandledRejection', async (reason) => {
+async function handleBrowserFatal(reason) {
+    const msg = String(reason || '');
     console.error('Unhandled Rejection:', reason);
-    if (String(reason).includes('The browser is already running') || String(reason).includes('detached Frame') || String(reason).includes('destroyed')) {
+    if (
+        msg.includes('The browser is already running') ||
+        msg.includes('detached Frame') ||
+        msg.includes('destroyed') ||
+        msg.includes('Target closed') ||
+        msg.includes('Session closed') ||
+        msg.includes('ProtocolError') ||
+        msg.includes('timed out')
+    ) {
         console.log('🔄 تنظيف جلسة المتصفح المعلقة قبل إعادة التشغيل...');
         try { await client.destroy(); } catch (_) {}
         await sleep(4000);
         process.exit(1);
     }
-});
+}
+
+process.on('unhandledRejection', handleBrowserFatal);
 
 // تنظيف أي ملفات منفذ قديمة (DevToolsActivePort) قبل البدء لمنع تكرار خطأ المتصفح يعمل بالفعل
 const sessionFolder = path.join(__dirname, '..', 'whatsapp_auth', 'session');
@@ -1261,4 +1278,9 @@ try {
     }
 } catch (_) {}
 
-client.initialize();
+client.initialize().catch(async (err) => {
+    console.error('❌ فشل تشغيل عميل الواتساب:', err?.message || err);
+    try { await client.destroy(); } catch (_) {}
+    await sleep(5000);
+    process.exit(1);
+});
