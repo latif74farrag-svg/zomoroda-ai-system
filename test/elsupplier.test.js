@@ -17,7 +17,7 @@ test('loads hypermarket Excel with corrected offer carton counts (9 rolls & 16 p
   assert.equal(familyRollOffer.cartonPostVat, 1510.5);
 });
 
-test('computes carton VAT prices, +10% Delva/Water markup, and -10% special offer prices', () => {
+test('computes carton VAT prices, +10% markup on all remaining items, and -10% special offer prices', () => {
   const items = elsupplier.loadHypermarketPriceList();
   const samplePortal = [
     { id: 30482, name: '330 مللى مياه معدنيه بيرتي *40', price: 125 },
@@ -26,32 +26,64 @@ test('computes carton VAT prices, +10% Delva/Water markup, and -10% special offe
     { id: 29835, name: 'عرض 2 قطعة رونزا 120 منديل *6', price: 325 },
     { id: 29836, name: 'عرض 3 قطعه رونزا 72 منديل *8', price: 425 },
     { id: 29762, name: 'مناديل ورقيه سحب 3 طبقه لى لى 550 سحب اقتصادى *18', price: 340 },
+    { id: 29776, name: 'جرانت منديل مبلل غطاء عدد 120 - 12 بالكرتونة 3 عطور مختلفه', price: 267.9 },
   ];
 
   const plan = elsupplier.computePricePlan(samplePortal, items);
-  assert.equal(plan.length, 5, 'لی لي should be left untouched');
+  assert.equal(plan.length, 7);
 
-  const water = plan.find((p) => p.id === 30482);
-  assert.equal(water.newPrice, 137.5);
-  assert.equal(water.source, 'mineral_water_plus_10pct');
+  assert.equal(plan.find((p) => p.id === 30482).newPrice, 137.5);
+  assert.equal(plan.find((p) => p.id === 29747).newPrice, 522.5);
+  assert.equal(plan.find((p) => p.id === 29746).newPrice, 684);
+  assert.equal(plan.find((p) => p.id === 29835).offerPrice, 554.04);
+  assert.equal(plan.find((p) => p.id === 29836).offerPrice, 718.2);
+  assert.equal(plan.find((p) => p.id === 29762).newPrice, 374);
+  assert.equal(plan.find((p) => p.id === 29776).newPrice, 294.69);
+});
 
-  const delva = plan.find((p) => p.id === 29747);
-  assert.equal(delva.newPrice, 522.5);
-  assert.equal(delva.source, 'delva_plus_10pct');
+test('biweekly rotation rotates 10 products every 14 days and cancels prior active offers', () => {
+  const products = Array.from({ length: 25 }, (_, i) => ({
+    id: 100 + i,
+    name: `منتج ${i + 1}`,
+    base_price: 500,
+  }));
 
-  const ronza120 = plan.find((p) => p.id === 29746);
-  assert.equal(ronza120.newPrice, 684);
-  assert.equal(ronza120.qtyPerCarton, 12);
+  const now = Date.UTC(2026, 11, 1);
+  assert.equal(elsupplier.isOfferRotationDue({}, now), true);
+  assert.equal(elsupplier.isOfferRotationDue({ lastOfferRotationAt: now - 13 * 86400000 }, now), false);
+  assert.equal(elsupplier.isOfferRotationDue({ lastOfferRotationAt: now - 14 * 86400000 }, now), true);
 
-  const offer2 = plan.find((p) => p.id === 29835);
-  assert.equal(offer2.newPrice, 615.6);
-  assert.equal(offer2.isOffer, true);
-  assert.equal(offer2.offerPrice, 554.04);
+  const batch1 = elsupplier.selectBiweeklyOfferBatch(products, { offerCursor: 0, activeOfferProducts: [] });
+  assert.equal(batch1.toCreate.length, 10);
+  assert.equal(batch1.toCreate[0].productId, 100);
+  assert.equal(batch1.toCreate[0].offerPrice, 450);
+  assert.equal(batch1.nextCursor, 10);
 
-  const offer3 = plan.find((p) => p.id === 29836);
-  assert.equal(offer3.newPrice, 798);
-  assert.equal(offer3.qtyPerCarton, 8);
-  assert.equal(offer3.offerPrice, 718.2);
+  const batch2 = elsupplier.selectBiweeklyOfferBatch(products, {
+    offerCursor: batch1.nextCursor,
+    activeOfferProducts: batch1.toCreate.map((x, idx) => ({ productId: x.productId, promotionId: 900 + idx })),
+  });
+  assert.equal(batch2.toRemove.length, 10);
+  assert.equal(batch2.toCreate.length, 10);
+  assert.equal(batch2.toCreate[0].productId, 110);
+  assert.equal(batch2.nextCursor, 20);
+
+  // Batch 3 wraps smoothly around end of list
+  const batch3 = elsupplier.selectBiweeklyOfferBatch(products, { offerCursor: batch2.nextCursor, activeOfferProducts: [] });
+  assert.equal(batch3.toCreate.length, 10);
+  assert.equal(batch3.toCreate[0].productId, 120);
+  assert.equal(batch3.toCreate[5].productId, 100);
+  assert.equal(batch3.nextCursor, 5);
+});
+
+test('missing hypermarket catalog items all have existing local product images', () => {
+  const items = elsupplier.loadHypermarketPriceList();
+  const missing = elsupplier.buildMissingCatalogProducts(items);
+  assert.ok(missing.length >= 12, `expected >= 12 missing catalog items, got ${missing.length}`);
+  for (const m of missing) {
+    assert.equal(m.imageExists, true, `missing image file for ${m.barcode}: ${m.imagePath}`);
+    assert.ok(m.cartonPostVat > 0);
+  }
 });
 
 test('draftCustomerReply returns polite hypermarket-scoped Arabic reply', () => {

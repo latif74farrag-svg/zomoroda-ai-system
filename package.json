@@ -23,7 +23,8 @@
     "load:test": "node scripts/load-test.js",
     "rehearse": "node scripts/rehearse.js",
     "facebook:autopilot": "node --env-file-if-exists=.env scripts/facebook_autopilot.js",
-    "social:campaign": "node --env-file-if-exists=.env scripts/run_social_campaign.js"
+    "social:campaign": "node --env-file-if-exists=.env scripts/run_social_campaign.js",
+    "elsupplier:agent": "node --env-file-if-exists=.env scripts/elsupplier_agent.js"
   },
   "engines": {
     "node": ">=22.20.0"
