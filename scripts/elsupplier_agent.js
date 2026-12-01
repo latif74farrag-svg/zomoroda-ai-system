@@ -270,6 +270,14 @@ async function main() {
 }
 
 if (require.main === module) {
+  try {
+    const envPath = path.join(__dirname, '..', '.env');
+    if (fs.existsSync(envPath) && typeof process.loadEnvFile === 'function') {
+      process.loadEnvFile(envPath);
+    }
+  } catch (err) {
+    console.warn('⚠️ تعذر تحميل .env تلقائياً:', err.message);
+  }
   main().catch((err) => {
     console.error('❌ فشل تشغيل وكيل ElSupplier:', err.message);
     process.exit(1);

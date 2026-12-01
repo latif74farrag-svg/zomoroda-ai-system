@@ -61,6 +61,18 @@ module.exports = {
         SMTP_PASS: "hbom_3610504@SH",
         EMAIL_FROM: "a.farag@beautyhealtheg.com"
       }
+    },
+    {
+      name: "zomoroda-elsupplier",
+      script: "./scripts/elsupplier_agent.js",
+      exec_mode: "fork",
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: "200M",
+      env: {
+        NODE_ENV: "production"
+      }
     }
   ]
 };
