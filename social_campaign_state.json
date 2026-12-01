@@ -1,459 +1,640 @@
 {
-  "date": "2026-11-29",
-  "todayPostsCount": 77,
+  "date": "2026-12-01",
+  "todayPostsCount": 109,
   "publishedToday": [
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T15:05:47.662Z"
+      "at": "2026-12-01T10:00:09.337Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "salons",
-      "at": "2026-11-29T15:07:57.986Z"
+      "at": "2026-12-01T10:02:14.767Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T15:14:21.066Z"
+      "at": "2026-12-01T10:12:04.651Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "hotels",
-      "at": "2026-11-29T15:18:36.466Z"
+      "at": "2026-12-01T10:16:17.863Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "moms",
+      "at": "2026-12-01T10:19:59.156Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T15:25:26.811Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "companies",
-      "at": "2026-11-29T15:28:13.019Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T15:36:50.171Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T15:40:50.688Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T15:47:15.387Z"
+      "at": "2026-12-01T10:28:22.778Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "hotels",
-      "at": "2026-11-29T15:52:11.579Z"
+      "at": "2026-12-01T10:32:45.668Z"
     },
     {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T15:58:30.953Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
+      "platform": "telegram",
       "sector": "companies",
-      "at": "2026-11-29T16:01:35.851Z"
+      "at": "2026-12-01T10:35:42.002Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T16:08:17.876Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T16:10:32.865Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T16:18:47.090Z"
+      "at": "2026-12-01T10:43:40.866Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "hotels",
-      "at": "2026-11-29T16:21:49.103Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T16:26:35.287Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "companies",
-      "at": "2026-11-29T16:29:18.591Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T16:33:39.422Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T16:37:14.359Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "moms",
-      "at": "2026-11-29T16:41:33.632Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T16:48:21.141Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T16:52:23.057Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "companies",
-      "at": "2026-11-29T16:57:11.326Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T17:05:30.987Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T17:09:21.162Z"
+      "at": "2026-12-01T10:46:29.863Z"
     },
     {
       "platform": "telegram",
       "sector": "salons",
-      "at": "2026-11-29T17:14:03.370Z"
+      "at": "2026-12-01T10:50:17.116Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T17:21:02.866Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T17:23:53.723Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "hotels",
-      "at": "2026-11-29T17:28:28.090Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T17:34:47.817Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T17:37:10.718Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "moms",
-      "at": "2026-11-29T17:40:42.035Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T17:47:31.299Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T17:50:53.114Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "companies",
-      "at": "2026-11-29T17:53:21.375Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T18:02:33.970Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T18:05:16.566Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "salons",
-      "at": "2026-11-29T18:09:12.810Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T18:16:54.778Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T18:20:52.722Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "hotels",
-      "at": "2026-11-29T18:25:44.021Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T18:33:07.886Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T18:35:34.600Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "moms",
-      "at": "2026-11-29T18:40:17.923Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T18:46:23.309Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T18:50:27.788Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "companies",
-      "at": "2026-11-29T18:53:24.085Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T19:00:04.306Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "salons",
-      "at": "2026-11-29T19:02:31.084Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T19:10:07.056Z"
+      "at": "2026-12-01T10:58:45.534Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "hotels",
-      "at": "2026-11-29T19:15:11.577Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "moms",
-      "at": "2026-11-29T19:18:32.941Z"
+      "at": "2026-12-01T11:02:50.471Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T19:25:21.530Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "Zomrda Store",
-      "sector": "hotels",
-      "at": "2026-11-29T19:29:56.538Z"
-    },
-    {
-      "platform": "facebook",
-      "page": "مملكة الماميز",
-      "sector": "moms",
-      "at": "2026-11-29T19:35:36.661Z"
+      "at": "2026-12-01T11:11:57.507Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "companies",
-      "at": "2026-11-29T19:39:30.584Z"
+      "at": "2026-12-01T11:14:57.764Z"
     },
     {
       "platform": "telegram",
-      "sector": "hotels",
-      "at": "2026-11-29T19:43:36.865Z"
+      "sector": "companies",
+      "at": "2026-12-01T11:17:28.036Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T19:51:15.072Z"
+      "at": "2026-12-01T11:24:02.188Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "companies",
-      "at": "2026-11-29T19:55:42.662Z"
+      "at": "2026-12-01T11:26:27.617Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "salons",
+      "at": "2026-12-01T11:31:25.884Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T20:04:44.387Z"
+      "at": "2026-12-01T11:39:29.100Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "companies",
+      "at": "2026-12-01T11:42:15.259Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "hotels",
+      "at": "2026-12-01T11:44:29.569Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T11:53:10.865Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "companies",
+      "at": "2026-12-01T11:57:32.953Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "moms",
+      "at": "2026-12-01T11:59:58.259Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T12:06:47.350Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "companies",
+      "at": "2026-12-01T12:10:07.030Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T12:17:22.810Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "salons",
-      "at": "2026-11-29T20:08:56.478Z"
+      "at": "2026-12-01T12:20:59.089Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "hotels",
+      "at": "2026-12-01T12:25:16.352Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T20:16:11.428Z"
+      "at": "2026-12-01T12:31:22.853Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T12:35:25.847Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "moms",
+      "at": "2026-12-01T12:40:09.193Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T12:47:26.467Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T12:50:04.147Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T12:58:06.727Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "hotels",
-      "at": "2026-11-29T20:18:52.557Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "moms",
-      "at": "2026-11-29T20:21:37.871Z"
+      "at": "2026-12-01T13:01:45.745Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T20:26:50.343Z"
+      "at": "2026-12-01T13:07:47.508Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "companies",
+      "at": "2026-12-01T13:10:23.014Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T13:17:15.922Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T13:19:38.985Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "hotels",
+      "at": "2026-12-01T13:22:32.228Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T13:30:08.208Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T13:33:26.984Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "moms",
+      "at": "2026-12-01T13:36:40.456Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T13:45:36.617Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T13:50:05.046Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "companies",
+      "at": "2026-12-01T13:53:33.463Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T14:02:15.743Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T14:06:51.338Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "salons",
+      "at": "2026-12-01T14:08:59.615Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T14:14:32.243Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T14:17:10.591Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T14:24:10.901Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "hotels",
-      "at": "2026-11-29T20:31:04.363Z"
+      "at": "2026-12-01T14:27:34.047Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T20:38:46.459Z"
+      "at": "2026-12-01T14:34:41.454Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "companies",
-      "at": "2026-11-29T20:43:00.567Z"
+      "at": "2026-12-01T14:39:09.639Z"
     },
     {
       "platform": "telegram",
       "sector": "hotels",
-      "at": "2026-11-29T20:46:04.882Z"
+      "at": "2026-12-01T14:42:20.948Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T20:52:32.464Z"
+      "at": "2026-12-01T14:49:44.774Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "companies",
-      "at": "2026-11-29T20:55:10.742Z"
-    },
-    {
-      "platform": "telegram",
-      "sector": "moms",
-      "at": "2026-11-29T21:00:09.132Z"
+      "at": "2026-12-01T14:53:59.958Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T21:06:25.267Z"
+      "at": "2026-12-01T15:01:35.833Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T15:06:11.063Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "salons",
+      "at": "2026-12-01T15:10:39.394Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T15:17:54.663Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T15:21:09.980Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "hotels",
+      "at": "2026-12-01T15:25:20.255Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T15:33:47.256Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T15:38:41.985Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "moms",
+      "at": "2026-12-01T15:41:46.684Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T15:51:09.511Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T15:53:13.405Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "companies",
+      "at": "2026-12-01T15:57:35.842Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T16:03:46.024Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T16:05:57.152Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "salons",
+      "at": "2026-12-01T16:09:09.431Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T16:16:02.776Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T16:19:19.030Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T16:25:25.968Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "hotels",
+      "at": "2026-12-01T16:29:05.375Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "companies",
+      "at": "2026-12-01T16:31:48.664Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T16:40:24.167Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "hotels",
+      "at": "2026-12-01T16:45:11.017Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "salons",
+      "at": "2026-12-01T16:47:19.315Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T16:53:36.523Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "hotels",
+      "at": "2026-12-01T16:57:36.669Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "hotels",
+      "at": "2026-12-01T17:02:26.962Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T17:10:25.983Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "hotels",
+      "at": "2026-12-01T17:13:01.163Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "moms",
+      "at": "2026-12-01T17:15:54.461Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T17:24:02.610Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "hotels",
+      "at": "2026-12-01T17:27:26.400Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T17:34:17.172Z"
     },
     {
       "platform": "facebook",
       "page": "Zomrda Store",
       "sector": "companies",
-      "at": "2026-11-29T21:10:42.424Z"
+      "at": "2026-12-01T17:38:35.820Z"
     },
     {
       "platform": "telegram",
-      "sector": "companies",
-      "at": "2026-11-29T21:14:06.858Z"
+      "sector": "hotels",
+      "at": "2026-12-01T17:43:10.173Z"
     },
     {
       "platform": "facebook",
       "page": "مملكة الماميز",
       "sector": "moms",
-      "at": "2026-11-29T21:21:36.575Z"
+      "at": "2026-12-01T17:48:51.344Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "companies",
+      "at": "2026-12-01T17:52:19.479Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T17:59:56.542Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "salons",
+      "at": "2026-12-01T18:04:40.245Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T18:13:17.152Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "hotels",
+      "at": "2026-12-01T18:18:19.332Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "moms",
+      "at": "2026-12-01T18:22:19.629Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T18:28:50.612Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "hotels",
+      "at": "2026-12-01T18:33:15.712Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "companies",
+      "at": "2026-12-01T18:35:31.009Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T18:41:56.800Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "Zomrda Store",
+      "sector": "hotels",
+      "at": "2026-12-01T18:46:51.265Z"
+    },
+    {
+      "platform": "telegram",
+      "sector": "salons",
+      "at": "2026-12-01T18:50:37.531Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T18:58:06.569Z"
+    },
+    {
+      "platform": "facebook",
+      "page": "مملكة الماميز",
+      "sector": "moms",
+      "at": "2026-12-01T18:59:58.999Z"
     }
   ],
   "cursors": {
-    "fb:1563158963537218": 1,
-    "fb:104502862571551": 0,
-    "instagram": 6,
-    "telegram": 6
+    "fb:1563158963537218": 0,
+    "fb:104502862571551": 7,
+    "instagram": 8,
+    "telegram": 8
   },
   "repliedCommentIds": []
 }
