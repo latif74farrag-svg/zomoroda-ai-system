@@ -97,7 +97,9 @@ async function rotateBiweeklyOffers(products, state, { dryRun = false } = {}) {
   const created = [];
   for (const item of batch.toCreate) {
     try {
-      const res = await elsupplier.addPromotion(item.productId, item.offerPrice, item.minQty);
+      const res = await elsupplier.addPromotion(item.productId, item.offerPrice, item.minQty, {
+        currentPrice: item.basePrice,
+      });
       const promoId = res?.data?.id || res?.data?.promotionId || null;
       created.push({
         productId: item.productId,

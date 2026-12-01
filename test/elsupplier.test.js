@@ -95,3 +95,24 @@ test('draftCustomerReply returns polite hypermarket-scoped Arabic reply', () => 
   const reply2 = elsupplier.draftCustomerReply('عاوز 1 كرتونه عرض', { hypermarketItems: items });
   assert.match(reply2, /554\.04/);
 });
+
+test('addPromotion posts exact ElSupplier schema { productId, price, current_price, minimum_quantity }', async () => {
+  let captured = null;
+  const mockFetch = async (url, init) => {
+    captured = { url, method: init.method, body: JSON.parse(init.body) };
+    return { ok: true, json: async () => ({ data: { promotionId: 777 } }) };
+  };
+  await elsupplier.addPromotion(29835, 554.04, 1, {
+    token: 'test-token',
+    currentPrice: 615.6,
+    fetcher: mockFetch,
+  });
+  assert.equal(captured.method, 'POST');
+  assert.match(captured.url, /\/products\/add\/promotion$/);
+  assert.deepEqual(captured.body, {
+    productId: 29835,
+    price: 554.04,
+    current_price: 615.6,
+    minimum_quantity: 1,
+  });
+});
