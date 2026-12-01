@@ -1,0 +1,18 @@
+{
+  "offerCursor": 0,
+  "lastOfferRotationAt": "2026-12-01T15:13:38.000Z",
+  "activeOfferProducts": [
+    { "productId": 29835, "promotionId": 1946 },
+    { "productId": 29836, "promotionId": 1945 },
+    { "productId": 36756, "promotionId": 1947 },
+    { "productId": 36757, "promotionId": 1948 },
+    { "productId": 36758, "promotionId": 1949 },
+    { "productId": 36759, "promotionId": 1950 },
+    { "productId": 36760, "promotionId": 1951 },
+    { "productId": 36761, "promotionId": 1952 },
+    { "productId": 36762, "promotionId": 1953 },
+    { "productId": 36763, "promotionId": 1954 }
+  ],
+  "repliedChatIds": [],
+  "lastCheckedAt": "2026-12-01T15:13:38.000Z"
+}
