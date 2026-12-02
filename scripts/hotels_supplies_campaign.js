@@ -886,10 +886,35 @@ function isWorkingHours() {
 }
 
 // إعداد عميل واتساب
+const sessionFolder = path.join(__dirname, '..', 'whatsapp_auth', 'session');
+
+function cleanupSessionLocks() {
+    for (const fileName of ['DevToolsActivePort', 'lockfile']) {
+        const lockPath = path.join(sessionFolder, fileName);
+        try {
+            if (fs.existsSync(lockPath)) {
+                fs.unlinkSync(lockPath);
+            }
+        } catch (_) {}
+    }
+}
+
+let isShuttingDown = false;
+async function shutdownAndRestart(reasonLabel, delayMs = 4000) {
+    if (isShuttingDown) return;
+    isShuttingDown = true;
+    if (reasonLabel) console.log(reasonLabel);
+    try { await client.destroy(); } catch (_) {}
+    cleanupSessionLocks();
+    await sleep(delayMs);
+    process.exit(1);
+}
+
 const client = new Client({
     authStrategy: new LocalAuth({ dataPath: path.join(__dirname, '..', 'whatsapp_auth') }),
     puppeteer: {
         headless: true,
+        protocolTimeout: 120000,
         args: [
             '--no-sandbox',
             '--disable-setuid-sandbox',
@@ -1176,8 +1201,7 @@ async function startHotelsSuppliesCampaign() {
             while (!isWorkingHours().allowed) {
                 await sleep(60 * 1000);
             }
-            console.log(`\n⏰ حلول موعد ساعات العمل الرسمية! إعادة تشغيل نظيفة للمتصفح عبر PM2...`);
-            process.exit(1);
+            await shutdownAndRestart(`\n⏰ حلول موعد ساعات العمل الرسمية! إغلاق المتصفح وإعادة تشغيل نظيفة عبر PM2...`);
         }
 
         // 3. إنشاء الرسالة المخصصة بناءً على اسم وصفة الجهة
@@ -1236,10 +1260,7 @@ async function startHotelsSuppliesCampaign() {
             console.error(`❌ خطأ أثناء الإرسال للرقم ${chatId}:`, err.message);
 
             if (err.message.includes('detached Frame') || err.message.includes('destroyed') || err.message.includes('Session closed')) {
-                console.log('🔄 رصد انفصال المتصفح (Detached Frame). إغلاق المتصفح بأمان وإعادة التشغيل النظيفة...');
-                try { await client.destroy(); } catch (_) {}
-                await sleep(4000);
-                process.exit(1);
+                await shutdownAndRestart('🔄 رصد انفصال المتصفح (Detached Frame). إغلاق المتصفح بأمان وإعادة التشغيل النظيفة...');
             }
             await sleep(10000);
         }
@@ -1260,27 +1281,16 @@ async function handleBrowserFatal(reason) {
         msg.includes('ProtocolError') ||
         msg.includes('timed out')
     ) {
-        console.log('🔄 تنظيف جلسة المتصفح المعلقة قبل إعادة التشغيل...');
-        try { await client.destroy(); } catch (_) {}
-        await sleep(4000);
-        process.exit(1);
+        await shutdownAndRestart('🔄 تنظيف جلسة المتصفح المعلقة قبل إعادة التشغيل...');
     }
 }
 
 process.on('unhandledRejection', handleBrowserFatal);
 
-// تنظيف أي ملفات منفذ قديمة (DevToolsActivePort) قبل البدء لمنع تكرار خطأ المتصفح يعمل بالفعل
-const sessionFolder = path.join(__dirname, '..', 'whatsapp_auth', 'session');
-const devtoolsActivePort = path.join(sessionFolder, 'DevToolsActivePort');
-try {
-    if (fs.existsSync(devtoolsActivePort)) {
-        fs.unlinkSync(devtoolsActivePort);
-    }
-} catch (_) {}
+// تنظيف أي ملفات منفذ أو قفل قديمة قبل البدء لمنع تكرار خطأ المتصفح يعمل بالفعل
+cleanupSessionLocks();
 
 client.initialize().catch(async (err) => {
     console.error('❌ فشل تشغيل عميل الواتساب:', err?.message || err);
-    try { await client.destroy(); } catch (_) {}
-    await sleep(5000);
-    process.exit(1);
+    await shutdownAndRestart(null, 5000);
 });

@@ -1,5 +1,25 @@
 [
   {
+    "id": "esc_1796205295587_201",
+    "senderId": "fb_user_9988",
+    "customerName": "فندق شيراتون القاهرة",
+    "channel": "messenger",
+    "messageText": "محتاجين طلبية ضخمة وعقد سنوي وفيه تفاوض على سعر خاص وخصم إضافي؟",
+    "timestamp": "2026-12-02T09:54:55.588Z",
+    "status": "pending_management_review",
+    "assignedTo": "أ. عبد اللطيف فراج (المدير المسؤول)"
+  },
+  {
+    "id": "esc_1796181748016_925",
+    "senderId": "fb_user_9988",
+    "customerName": "فندق شيراتون القاهرة",
+    "channel": "messenger",
+    "messageText": "محتاجين طلبية ضخمة وعقد سنوي وفيه تفاوض على سعر خاص وخصم إضافي؟",
+    "timestamp": "2026-12-02T03:22:28.016Z",
+    "status": "pending_management_review",
+    "assignedTo": "أ. عبد اللطيف فراج (المدير المسؤول)"
+  },
+  {
     "id": "esc_1795964694066_839",
     "senderId": "fb_user_9988",
     "customerName": "فندق شيراتون القاهرة",

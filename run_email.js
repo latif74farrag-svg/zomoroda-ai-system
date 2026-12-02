@@ -1,14 +1,12 @@
-const { processExcelAndSendEmails } = require('./email_service');
+const { processExcelAndSendEmails, resolveHotelEmailExcelPath } = require('./email_service');
 const path = require('path');
 
 async function run() {
-    console.log("🚀 جاري بدء حملة الإرسال لملف إيميلات الفنادق فقط...");
-    
-    // تحديد ملف ايميلات فنادق.xlsx حصرياً
-    const targetFile = path.join(__dirname, 'ايميلات فنادق.xlsx');
-    
+    const targetFile = resolveHotelEmailExcelPath(path.join(__dirname, 'ايميلات_فنادق_بدون_تكرار.xlsx'));
+    console.log(`🚀 جاري بدء حملة الإرسال لملف إيميلات الفنادق (${path.basename(targetFile)})...`);
+
     await processExcelAndSendEmails(targetFile);
-    
+
     console.log("\n🎉 تمت حملة إيميلات الفنادق بنجاح!");
 }
 

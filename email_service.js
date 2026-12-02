@@ -334,8 +334,24 @@ function canSendToEmail(email, history) {
     return diffDays >= 30;
 }
 
-// 3. دالة التشغيل الرئيسية (تأخذ مسار ملف الإكسل اختياري أو تفترض ايميلات فنادق.xlsx)
-async function startAutomatedCampaign(excelFilePath = path.join(__dirname, 'ايميلات فنادق.xlsx')) {
+// تحديد ملف إيميلات الفنادق المعتمد مع التراجع التلقائي للملف الفعلي الموجود
+function resolveHotelEmailExcelPath(preferredPath) {
+    const candidates = [
+        preferredPath,
+        path.join(__dirname, 'ايميلات_فنادق_بدون_تكرار.xlsx'),
+        path.join(__dirname, 'ايميلات فنادق.xlsx')
+    ].filter(Boolean);
+
+    for (const candidate of candidates) {
+        if (fs.existsSync(candidate)) {
+            return candidate;
+        }
+    }
+    return preferredPath || path.join(__dirname, 'ايميلات_فنادق_بدون_تكرار.xlsx');
+}
+
+// 3. دالة التشغيل الرئيسية (تأخذ مسار ملف الإكسل اختياري أو تحدد الملف الموجود تلقائياً)
+async function startAutomatedCampaign(excelFilePath = resolveHotelEmailExcelPath()) {
     const transporter = createTransporter();
     const senderEmail = process.env.EMAIL_FROM || process.env.SMTP_USER;
     // تم إلغاء الـ BCC نهائياً بطلب الإدارة لمنع تراكم نسخ الإرسال في صندوق الوارد حتى لا تضيع ردود العملاء الحقيقية
@@ -354,13 +370,14 @@ async function startAutomatedCampaign(excelFilePath = path.join(__dirname, 'اي
         }
 
         if (hours >= 9 && hours < 18) {
-            if (!fs.existsSync(excelFilePath)) {
-                console.error(`❌ لم يتم العثور على ملف الإكسل: ${excelFilePath}`);
+            const resolvedExcelPath = resolveHotelEmailExcelPath(excelFilePath);
+            if (!fs.existsSync(resolvedExcelPath)) {
+                console.error(`❌ لم يتم العثور على ملف الإكسل: ${resolvedExcelPath}`);
                 await new Promise(resolve => setTimeout(resolve, 60 * 60 * 1000));
                 continue;
             }
 
-            const workbook = xlsx.readFile(excelFilePath);
+            const workbook = xlsx.readFile(resolvedExcelPath);
             const sheetName = workbook.SheetNames[0];
             const sheetData = xlsx.utils.sheet_to_json(workbook.Sheets[sheetName]);
 
@@ -451,6 +468,7 @@ async function startAutomatedCampaign(excelFilePath = path.join(__dirname, 'اي
 
 // 🛑 إرجاع كافة المسميات الممكنة لضمان التوافق مع ملف run_email.js بدون أخطاء
 module.exports = {
+    resolveHotelEmailExcelPath,
     startAutomatedCampaign,
     processExcelAndSendEmails: startAutomatedCampaign,
     sendHotelEmailCampaign: startAutomatedCampaign,
