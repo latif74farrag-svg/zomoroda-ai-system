@@ -13,6 +13,8 @@
     "business:import": "node --env-file-if-exists=.env scripts/operations.js business-import",
     "prices:import": "node --env-file-if-exists=.env scripts/operations.js prices-import",
     "store:refresh": "node --env-file-if-exists=.env scripts/operations.js store-refresh",
+    "ads:generate": "node --env-file-if-exists=.env generate-image.mjs --all",
+    "ads:build": "node --env-file-if-exists=.env build-ads.mjs",
     "campaigns:import": "node --env-file-if-exists=.env scripts/operations.js campaign-import",
     "campaigns:status": "node --env-file-if-exists=.env scripts/operations.js campaign-status",
     "staff:set-password": "node --env-file-if-exists=.env scripts/operations.js staff-set-password",
@@ -49,7 +51,10 @@
   },
   "devDependencies": {
     "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "dotenv": "^18.0.10",
+    "playwright": "^1.65.2",
     "qrcode-terminal": "^0.12.0",
+    "sharp": "^0.35.6",
     "sqlite": "^5.1.1",
     "whatsapp-web.js": "^1.34.7",
     "xlsx": "^0.18.5"

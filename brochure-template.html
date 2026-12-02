@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 210mm; height: 297mm; font-family: Tahoma, Arial, sans-serif; color: #163b31; }
+    body { background: #fffaf0; }
+    .sheet { position: relative; width: 210mm; height: 297mm; overflow: hidden; padding: 15mm 16mm; background: radial-gradient(circle at 85% 15%, #f0dfc4, transparent 32%), linear-gradient(145deg,#fffaf0,#f6f1e5); }
+    .topline { width: 100%; height: 3mm; background: linear-gradient(90deg,#ed287a 0 18%,#d9bd79 18% 48%,#0b5844 48%); margin-bottom: 10mm; }
+    .brand { font-size: 12pt; font-weight: 800; color: #0b5844; letter-spacing: .04em; }
+    .eyebrow { color: #a37d2c; font-size: 9pt; font-weight: 700; margin-top: 8mm; }
+    h1 { font-size: 29pt; line-height: 1.35; margin: 3mm 0 4mm; max-width: 165mm; color: #163b31; }
+    .products { display: inline-block; border-radius: 20mm; background: #4e1876; color: #fffaf0; padding: 3mm 7mm; font-size: 13pt; font-weight: 700; }
+    .hero { display: grid; grid-template-columns: 1fr .95fr; gap: 9mm; align-items: center; margin: 10mm 0 8mm; }
+    .hero img { width: 100%; height: 76mm; object-fit: cover; border-radius: 4mm; border: .8mm solid #d9bd79; }
+    .hero-copy { font-size: 12pt; line-height: 1.9; color: #4d6258; }
+    h2 { font-size: 16pt; margin: 7mm 0 4mm; }
+    ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4mm; }
+    li { display: flex; align-items: start; gap: 3mm; font-size: 13pt; line-height: 1.7; }
+    li::before { content: '✦'; color: #e92879; font-size: 14pt; }
+    .footer { position: absolute; bottom: 0; right: 0; left: 0; padding: 9mm 16mm 10mm; background: #103f33; color: #fffaf0; display: flex; align-items: center; justify-content: space-between; }
+    .footer small { display: block; color: #e2d09f; margin-bottom: 1mm; font-size: 9pt; }
+    .footer b { direction: ltr; display: inline-block; font-size: 16pt; }
+    .seal { background: #ed287a; color: white; border-radius: 20mm; padding: 3mm 6mm; font-size: 10pt; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="topline"></div>
+    <div class="brand">الزُّمُرُّدَة | ZOMORODA COSMETICS</div>
+    <div class="eyebrow">اختيارات مصممة لاحتياجكم</div>
+    <h1 id="brochure-title"></h1>
+    <div id="brochure-products" class="products"></div>
+    <section class="hero">
+      <div class="hero-copy">
+        <p>تعرّفوا على مجموعة الزمردة المخصصة لنشاطكم، واطلبوا الكتالوج المعتمد وتفاصيل التوريد من فريقنا.</p>
+      </div>
+      <img id="brochure-image" alt="صورة توضيحية للحملة" />
+    </section>
+    <h2>ماذا يناسب نشاطكم؟</h2>
+    <ul id="brochure-list"><li></li><li></li><li></li></ul>
+    <footer class="footer">
+      <div><small>للاستفسار وطلب الكتالوج</small><b id="brochure-whatsapp"></b></div>
+      <span class="seal">تواصلوا معنا</span>
+    </footer>
+  </main>
+</body>
+</html>
