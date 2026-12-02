@@ -78,7 +78,8 @@ function getCombinedPools() {
             for (const item of scheduled) {
                 const post = {
                     title: item.themeTitle || item.primaryProduct || "منشور تسويقي",
-                    message: item.textEgyptian || item.textFusha
+                    message: item.textEgyptian || item.textFusha,
+                    imagePath: item.sector ? path.join(__dirname, '..', 'generated', `${item.sector}.png`) : null
                 };
                 if (item.sector === 'moms') {
                     momsPool.push(post);
@@ -89,7 +90,12 @@ function getCombinedPools() {
         } catch (_) {}
     }
 
-    return { momsPool, storePool };
+    const momsImage = path.join(__dirname, '..', 'generated', 'moms.png');
+    const storeImage = path.join(__dirname, '..', 'generated', 'hotels.png');
+    return {
+        momsPool: momsPool.map(post => ({ ...post, imagePath: post.imagePath || momsImage })),
+        storePool: storePool.map(post => ({ ...post, imagePath: post.imagePath || storeImage }))
+    };
 }
 
 function loadLog() {
@@ -172,6 +178,7 @@ async function runAutopilotCycle(forceNow = false) {
         try {
             const results = await publishToPages({
                 message: post.message,
+                imagePath: post.imagePath,
                 targetPageIds: [page.pageId]
             });
 
