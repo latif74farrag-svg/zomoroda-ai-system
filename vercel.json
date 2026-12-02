@@ -12,6 +12,7 @@
           "lib/**",
           "config/**",
           "utils/**",
+          "generated/**",
           "scripts/whacka_products.json",
           "scripts/store_product_images.json",
           "scripts/run_social_campaign.js"
