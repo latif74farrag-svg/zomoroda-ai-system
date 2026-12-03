@@ -1,0 +1,30 @@
+{
+  "campaign": "lama-w-lqta-community",
+  "status": "draft",
+  "publishMode": "manual_or_meta_official",
+  "targets": [
+    {
+      "type": "facebook_group",
+      "url": "https://www.facebook.com/groups/1558084319473097",
+      "permission": "admin_confirmation_required"
+    },
+    {
+      "type": "facebook_page",
+      "name": "صفحة الماميز",
+      "permission": "page_admin"
+    }
+  ],
+  "recommendedCadence": "one_post_per_day_per_target",
+  "posts": [
+    { "order": 1, "title": "الصحبة الحلوة", "image": "./01.png", "status": "ready_for_review", "publishedAt": null, "postUrl": null },
+    { "order": 2, "title": "رسالة لكل أم", "image": "./02.png", "status": "ready_for_review", "publishedAt": null, "postUrl": null },
+    { "order": 3, "title": "لكل شاب لسه بيبدأ", "image": "./03.png", "status": "ready_for_review", "publishedAt": null, "postUrl": null },
+    { "order": 4, "title": "لخريجي الجامعات", "image": "./04.png", "status": "ready_for_review", "publishedAt": null, "postUrl": null },
+    { "order": 5, "title": "جرعة ضحك", "image": "./05.png", "status": "ready_for_review", "publishedAt": null, "postUrl": null },
+    { "order": 6, "title": "لكل ست بيت", "image": "./06.png", "status": "ready_for_review", "publishedAt": null, "postUrl": null },
+    { "order": 7, "title": "صحتك تستاهل", "image": "./07.png", "status": "ready_for_review", "publishedAt": null, "postUrl": null },
+    { "order": 8, "title": "فرصة جديدة ممكن تغيّر يومك", "image": "./08.png", "status": "ready_for_review", "publishedAt": null, "postUrl": null },
+    { "order": 9, "title": "معلومة صغيرة… فائدة كبيرة", "image": "./09.png", "status": "ready_for_review", "publishedAt": null, "postUrl": null },
+    { "order": 10, "title": "أهلاً بأصحاب اللمّة الجميلة", "image": "./10.png", "status": "ready_for_review", "publishedAt": null, "postUrl": null }
+  ]
+}
