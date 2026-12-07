@@ -1,0 +1,1029 @@
+{
+  "updatedAt": "2026-12-07T17:14:16.383Z",
+  "totalGroups": 113,
+  "categories": [
+    "جروبات الماميز",
+    "الباحثين عن العمل من المنزل",
+    "الطلبة والطالبات وخريجي الجامعات",
+    "مهتمين بمنتجاتنا والتوريدات"
+  ],
+  "groups": [
+    {
+      "platform": "facebook",
+      "audience": "moderators_jobs",
+      "name": "مودريتور مصر ـ MODERATOR EGYPT",
+      "url": "https://www.facebook.com/groups/2476904126001386",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.783Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "free_ads",
+      "name": "انشر اعلاناتك وشغلك مجانا",
+      "url": "https://www.facebook.com/groups/742542843805998",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.783Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "jobs",
+      "name": "اعلانات توظيف مجاني",
+      "url": "https://www.facebook.com/groups/1567010727332844",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.783Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "work_from_home",
+      "name": "شغل اونلاين",
+      "url": "https://www.facebook.com/groups/httpswww.facebook.comadvertising03",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.783Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "housewives_moms",
+      "name": "🌸ربات البيوت 🌸",
+      "url": "https://www.facebook.com/groups/508586882516155",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.783Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "housewives_moms",
+      "name": "ربات البيوت",
+      "url": "https://www.facebook.com/groups/167632963268258",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.783Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "housewives_moms",
+      "name": "ملتقى ربات البيوت",
+      "url": "https://www.facebook.com/groups/1778882728997874",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.783Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "work_from_home",
+      "name": "شغل من البيت",
+      "url": "https://www.facebook.com/groups/1738109067023539",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "women_jobs",
+      "name": "فرص عمل للنساء و للماكثات في البيت",
+      "url": "https://www.facebook.com/groups/315009745040387",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "work_from_home",
+      "name": "محتاجه شغل في البيت تعبئه وتغليف او اي حاجه تبع التطريز",
+      "url": "https://www.facebook.com/groups/430801099315569",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "women_jobs",
+      "name": "فرصة عمل للنساء فقط",
+      "url": "https://www.facebook.com/groups/278093261252840",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "work_from_home",
+      "name": "شغل من البيت",
+      "url": "https://www.facebook.com/groups/617043142315680",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "girls_work_from_home",
+      "name": "شغل من البيت للبنات فقط",
+      "url": "https://www.facebook.com/groups/421174721748390",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "work_from_home",
+      "name": "اكبر شغل اون لاين من المنزل",
+      "url": "https://www.facebook.com/groups/1570268793449651",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "women_jobs",
+      "name": "جروبات شغل السيدات فقط",
+      "url": "https://www.facebook.com/groups/1256027526115132",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "work_from_home",
+      "name": "عايزه تشتغل من البيت تعلي معانا",
+      "url": "https://www.facebook.com/groups/2544244475798057",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "women_jobs",
+      "name": "فرص عمل للسيدات من المنزل",
+      "url": "https://www.facebook.com/groups/697621757471500",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "women_jobs",
+      "name": "شغل من البيت للسيدات فقط",
+      "url": "https://www.facebook.com/groups/758415554759007",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "women_jobs",
+      "name": "فرصة عمل للنساء من داخل المنزل",
+      "url": "https://www.facebook.com/groups/2962919313962025",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "work_from_home",
+      "name": "جروب وظائف شغل من البيت",
+      "url": "https://www.facebook.com/groups/1019079927399172",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "moms_egypt",
+      "name": "أمهات مصر اونلاين",
+      "url": "https://www.facebook.com/groups/3089820114559664",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "alex_jobs",
+      "name": "وظائف في الاسكندرية",
+      "url": "https://www.facebook.com/groups/337302550250459",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "general_market",
+      "name": "سوق السودان",
+      "url": "https://www.facebook.com/groups/2906050696322243",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "motherhood_children",
+      "name": "كل مايخص الامومه والطفوله",
+      "url": "https://www.facebook.com/groups/422939791590334",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "moms_egypt",
+      "name": "(كل ما يخص الام ) أمهات مصريات - Egyptian Mothers",
+      "url": "https://www.facebook.com/groups/egyptianmotherspioneeregy",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "community",
+      "name": "جروب شارع الزهور الحضره الجديده الاصلي",
+      "url": "https://www.facebook.com/groups/405119137836288",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "women_wholesale",
+      "name": "ملابس حريمي بسعر الجمله",
+      "url": "https://www.facebook.com/groups/3918340005096889",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "moms_kingdom",
+      "name": "مملكة الماميز | بيت ، أطفال ، و مشاريع",
+      "url": "https://www.facebook.com/groups/1558084319473097",
+      "source": "seed:facebook_groups_moms.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.784Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "بيتي Food",
+      "url": "https://www.facebook.com/groups/350181769408337",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مكسب ــــ Maxab",
+      "url": "https://www.facebook.com/groups/677327150488803",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "تجمع مسئولي المشتريات و المورديين",
+      "url": "https://www.facebook.com/groups/644493046018492",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مجموعة أصحاب الكافيهات والمقاهي والمطاعم",
+      "url": "https://www.facebook.com/groups/3381807991873578",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مدير المبيعات & مدير المشتريات",
+      "url": "https://www.facebook.com/groups/1082946342837262",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "توريدات مصر",
+      "url": "https://www.facebook.com/groups/3322304004561123",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "purchasing and sales&suppliers مديرين مشتريات,وموردين. ٢٣٫٩ ألف عضوًا",
+      "url": "https://www.facebook.com/groups/305522420793651",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "العاملون بمجال المطاعم والكافيهات",
+      "url": "https://www.facebook.com/groups/Mansoura.Restaurants",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "أكبر تجمع لمسؤولي المشتريات والموردين في مصر",
+      "url": "https://www.facebook.com/groups/924960317837787",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مشتريات وموردين. مستلزمات المستشفيات الغير طبيه",
+      "url": "https://www.facebook.com/groups/3118079291617825",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "جروب توريدات عمومية ومستلزمات طبية",
+      "url": "https://www.facebook.com/groups/2792855224375134",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "توريدات عموميه",
+      "url": "https://www.facebook.com/groups/376683009469062",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "تسويق وتعاقدات مستشفيات مصر",
+      "url": "https://www.facebook.com/groups/431561095267590",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "إدارة المستشفيات",
+      "url": "https://www.facebook.com/groups/462149377195384",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "أداره مشتريات وموردين المستشفيات",
+      "url": "https://www.facebook.com/groups/347907106513762",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "وظائف عاملين فنادق ومطاعم تخصصات متنوعه",
+      "url": "https://www.facebook.com/groups/wazaf.sayed",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "أكاديمية مديرين المطاعم",
+      "url": "https://www.facebook.com/groups/847433266749033",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "اتحاد العاملين بالكافيهات والمطاعم والجيم",
+      "url": "https://www.facebook.com/groups/264110091634794",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "وظائف مديرين ومطاعم وكافيهات",
+      "url": "https://www.facebook.com/groups/1122781195525207",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "وظائف مديرين ومطاعم والكافيهات",
+      "url": "https://www.facebook.com/groups/423269609896719",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "وكالة ادارة المطاعم والكافيهات",
+      "url": "https://www.facebook.com/groups/456428261630227",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "اصحاب كافيهات ومطاعم",
+      "url": "https://www.facebook.com/groups/143543930440650",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "لوازم المطاعم والكافيهات",
+      "url": "https://www.facebook.com/groups/1605693692839147",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "وظائف خالية لمديرين وشيفات الفنادق والمطاعم جميع التخصصات",
+      "url": "https://www.facebook.com/groups/550176572219628",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مديرين تشغيل مطاعم فاست فود",
+      "url": "https://www.facebook.com/groups/753911818703216",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "اتحاد مطاعم وكافيهات زايد واكتوبر",
+      "url": "https://www.facebook.com/groups/1294866288090291",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "موردين ومستوردين مهمات المطاعم والكافيهات",
+      "url": "https://www.facebook.com/groups/525116674592880",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "معدات مطاعم وكافيهات",
+      "url": "https://www.facebook.com/groups/Elalamia",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "تجهيزات مطاعم وفنادق لكافة الاختصاصات 0932794075",
+      "url": "https://www.facebook.com/groups/alsuoqalshami",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "اصحاب مطاعم وكافيهات مصر بجميع المحافظات",
+      "url": "https://www.facebook.com/groups/3238265433132091",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "اصحاب مطاعم البروست&والكريب&والبيتزا&والشاورما",
+      "url": "https://www.facebook.com/groups/596661804811491",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "السقا للتوريدات مستلزمات المطاعم والفنادق",
+      "url": "https://www.facebook.com/groups/amrelsaka",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "بيع معدات وتجهيزات مطاعم وفنادق",
+      "url": "https://www.facebook.com/groups/757222845357783",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "ملتقي مديرين المطاعم",
+      "url": "https://www.facebook.com/groups/182023928022273",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "ملتقي مديرين المطاعم و الكافيهات",
+      "url": "https://www.facebook.com/groups/2483071842081572",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مشتريات وموردين الفنادق والمستشفيات",
+      "url": "https://www.facebook.com/groups/328078761641145",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "TM لتجهيزات المطاعم والفنادق والكافيهات والسوبر ماركت",
+      "url": "https://www.facebook.com/groups/216661539276843",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مديرين المطاعم والكافيهات",
+      "url": "https://www.facebook.com/groups/527258348113324",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "وظائف كافيهات ومطاعم و فنادق",
+      "url": "https://www.facebook.com/groups/417273755610119",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "وظائف شيفات مطاعم وفنادق",
+      "url": "https://www.facebook.com/groups/4056900594548642",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "تجهيزات مطاعم و كافيهات .",
+      "url": "https://www.facebook.com/groups/1552034231486204",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "تجهيزات مطاعم وفنادق وكافيهات",
+      "url": "https://www.facebook.com/groups/1475844883362133",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "فرش كافيهات ومطاعم وفنادق",
+      "url": "https://www.facebook.com/groups/447265204977797",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "جروب مدير تشغيل مطاعم و كافيهات",
+      "url": "https://www.facebook.com/groups/705019240450927",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "تجار معدات مطاعم",
+      "url": "https://www.facebook.com/groups/737903183560902",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "اصحاب المطاعم والفنادق بالهرم",
+      "url": "https://www.facebook.com/groups/357091265381700",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "معدات مطاعم ومقاهي والقري السياحية والفنادق جديد وبعض الاشياء استعمال",
+      "url": "https://www.facebook.com/groups/363036941693678",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "كافيهات ومطاعم ومدرين واصطف",
+      "url": "https://www.facebook.com/groups/2056905864366745",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "وظائف مديرين وشيفات مطاعم",
+      "url": "https://www.facebook.com/groups/415626370514705",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "موردين مطاعم وكافيهات",
+      "url": "https://www.facebook.com/groups/2632471576836742",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مطاعم وكافيهات مصر 👑",
+      "url": "https://www.facebook.com/groups/8967008379983926",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "اصحاب مطاعم وكافيهات مصر",
+      "url": "https://www.facebook.com/groups/802547957213472",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "تجهيزات مطاعم وفنادق وكافيهات",
+      "url": "https://www.facebook.com/groups/1366179734204731",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "تجهيزات مطاعم والفنادق و الكافيهات",
+      "url": "https://www.facebook.com/groups/753395775317856",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "ملتقى مديرين المطاعم",
+      "url": "https://www.facebook.com/groups/579692459987947",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "توريدات مطاعم",
+      "url": "https://www.facebook.com/groups/2529433870483959",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "توريدات مطاعم وفنادق",
+      "url": "https://www.facebook.com/groups/1024299539900182",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "توريدات فنادق ومطاعم المصطفي",
+      "url": "https://www.facebook.com/groups/679309607689630",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "شركه الأكرم للتوريدات مستلزمات الفنادق المطاعم الجزاره العطاره السوبر ماركت",
+      "url": "https://www.facebook.com/groups/128124415997373",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "توريدات مطاعم، فنادق، وكافيهات",
+      "url": "https://www.facebook.com/groups/1613306537013860",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "تجهيزات المطاعم والفنادق والمستشفيات والكافيهات 01555541835",
+      "url": "https://www.facebook.com/groups/355308946409312",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "موردين للمطاعم والفنادق في العالم",
+      "url": "https://www.facebook.com/groups/386782898186018",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "كل ما يلزم الكافيهات والمطاعم والفنادق والكره السياحيه🪑⛱️",
+      "url": "https://www.facebook.com/groups/2571208673052041",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "Hotels Supplies توريدات الفنادق",
+      "url": "https://www.facebook.com/groups/310822800385809",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مجموعة موردين المطاعم والكافيهات بالوطن العربى",
+      "url": "https://www.facebook.com/groups/aa22ww",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "اكسترا فودز للمؤاد الغذائية توريدات الفنادق والمطاعم",
+      "url": "https://www.facebook.com/groups/145920159479038",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "جروب شركات تجهيزات وموردين المطاعم والفنادق والمنشأت السياحية",
+      "url": "https://www.facebook.com/groups/1445447049485887",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "ملتقى مديرين مشتريات المطاعم والكافيهات والموردين",
+      "url": "https://www.facebook.com/groups/304345894883593",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "توريدات نوادي و فنادق مصر",
+      "url": "https://www.facebook.com/groups/633326703742936",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "كبار موردين الفنادق والمطاعم والسوبر ماركت",
+      "url": "https://www.facebook.com/groups/932990381650822",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "بيع معدات كافيهات ومطاعم وفنادق",
+      "url": "https://www.facebook.com/groups/1815864878641843",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "شركه الخواجه توريدات فنادق ومطاعم",
+      "url": "https://www.facebook.com/groups/638684049605758",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "وظائف مطاعم وفنادق",
+      "url": "https://www.facebook.com/groups/1356531641756353",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "ملتقي مديرين المطاعم",
+      "url": "https://www.facebook.com/groups/210308011638629",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مشتريات الفنادق والمطاعم والمستشفيات",
+      "url": "https://www.facebook.com/groups/264639243988079",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "كبار موردين للمطاعم والفنادق",
+      "url": "https://www.facebook.com/groups/177227340801211",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "توريدات خامات المطاعم والفنادق",
+      "url": "https://www.facebook.com/groups/1686926091904806",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مديرين مشتريات وتوريدات مواد غذائية للمطاعم والفنادق",
+      "url": "https://www.facebook.com/groups/183307078098238",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "CATRING.....كاترينج فنادق ...مطاعم..كافيهات",
+      "url": "https://www.facebook.com/groups/403771139961928",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "توريدات مطاعم وفنادق",
+      "url": "https://www.facebook.com/groups/25711091675257679",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "سوق توريدات المطاعم والفنادق",
+      "url": "https://www.facebook.com/groups/716120036100632",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "وظائف مطاعم وفنادق وكافيهات مصر",
+      "url": "https://www.facebook.com/groups/692303406077634",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "توريدات مطاعم وفنادق",
+      "url": "https://www.facebook.com/groups/162745809361074",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "توريدات الفنادق والشركات",
+      "name": "مطاعم مدينة العبور",
+      "url": "https://www.facebook.com/groups/489311238232504",
+      "source": "seed:facebook_groups_hotels_supplies.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.786Z"
+    },
+    {
+      "platform": "facebook",
+      "audience": "جروبات مجتمعية عامة",
+      "name": "https://www.facebook.com/groups/986827887780284/",
+      "url": "https://www.facebook.com/groups/986827887780284",
+      "source": "seed:groups.json",
+      "status": "مُجمّع",
+      "discoveredAt": "2026-12-07T17:14:11.787Z"
+    }
+  ]
+}

@@ -26,6 +26,7 @@ module.exports = {
     {
       name: "zomoroda-whatsapp",
       script: "./scripts/hotels_supplies_campaign.js",
+      exec_mode: "fork",
       instances: 1,
       autorestart: true,
       watch: false,
@@ -36,11 +37,60 @@ module.exports = {
     },
     {
       name: "zomoroda-facebook",
-      script: "./scripts/facebook_messenger_campaign.js",
+      script: "./scripts/agents/facebook_agent.js",
+      exec_mode: "fork",
       instances: 1,
       autorestart: true,
       watch: false,
-      max_memory_restart: "300M",
+      max_memory_restart: "250M",
+      env: {
+        NODE_ENV: "production"
+      }
+    },
+    {
+      name: "zomoroda-instagram",
+      script: "./scripts/agents/instagram_agent.js",
+      exec_mode: "fork",
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: "200M",
+      env: {
+        NODE_ENV: "production"
+      }
+    },
+    {
+      name: "zomoroda-telegram",
+      script: "./scripts/agents/telegram_agent.js",
+      exec_mode: "fork",
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: "200M",
+      env: {
+        NODE_ENV: "production"
+      }
+    },
+    {
+      name: "zomoroda-linkedin",
+      script: "./scripts/agents/linkedin_agent.js",
+      exec_mode: "fork",
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: "200M",
+      env: {
+        NODE_ENV: "production"
+      }
+    },
+    {
+      name: "zomoroda-tiktok",
+      script: "./scripts/agents/tiktok_agent.js",
+      exec_mode: "fork",
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: "200M",
       env: {
         NODE_ENV: "production"
       }
@@ -48,6 +98,7 @@ module.exports = {
     {
       name: "zomoroda-email",
       script: "./run_email.js",
+      exec_mode: "fork",
       instances: 1,
       autorestart: true,
       watch: false,
@@ -65,18 +116,6 @@ module.exports = {
     {
       name: "zomoroda-elsupplier",
       script: "./scripts/elsupplier_agent.js",
-      exec_mode: "fork",
-      instances: 1,
-      autorestart: true,
-      watch: false,
-      max_memory_restart: "200M",
-      env: {
-        NODE_ENV: "production"
-      }
-    },
-    {
-      name: "zomoroda-social",
-      script: "./scripts/run_social_campaign.js",
       exec_mode: "fork",
       instances: 1,
       autorestart: true,

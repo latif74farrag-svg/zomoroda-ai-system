@@ -16,6 +16,7 @@ const XLSX = require('xlsx');
 const fs = require('fs');
 const path = require('path');
 const { getCatalogText } = require('../products_config');
+const whatsappLeads = require('../lib/agents/whatsapp-leads');
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function getRandomInt(min, max) {
@@ -112,6 +113,8 @@ const CONTACTED_FILE = path.join(__dirname, '..', 'contacted_numbers.json');
 const BLACKLIST_FILE = path.join(__dirname, '..', 'blacklist.json');
 const INBOUND_FILE = path.join(__dirname, '..', 'inbound_inquiries.json');
 const AUTO_REPLY_LOG = path.join(__dirname, '..', 'auto_reply_log.json');
+const INTERESTED_FILE = whatsappLeads.DEFAULT_INTERESTED_JSON;
+const INTERESTED_XLSX = whatsappLeads.DEFAULT_INTERESTED_XLSX;
 
 // فحص عدم تكرار الرد الآلي لنفس الرقم خلال 24 ساعة لمنع أي إزعاج
 function canAutoReply(from) {
@@ -1005,19 +1008,19 @@ client.on('message', async msg => {
             saveList(INBOUND_FILE, inbounds);
         } catch (_) { }
 
-        // 2. طلب إلغاء المراسلات (إيقاف) -> تنفيذ فوري
-        const STOP = /^(إيقاف|ايقاف|الغاء|إلغاء|توقف|مش عايز|غير مهتم|حذف|stop|unsubscribe)$/i;
-        if (STOP.test(lower)) {
+        // 2. طلب إلغاء المراسلات (إيقاف) -> تنفيذ فوري + استبعاد من المهتمين
+        if (whatsappLeads.isOptOutMessage(text)) {
             const blacklist = getList(BLACKLIST_FILE);
             if (!blacklist.includes(from)) {
                 blacklist.push(from);
                 saveList(BLACKLIST_FILE, blacklist);
             }
+            whatsappLeads.excludeOptedOutLead(INTERESTED_FILE, from);
             if (canAutoReply(from)) {
                 await msg.reply('تم إيقاف المراسلات لحضرتك نهائياً، نعتذر عن أي إزعاج ونشكرك على وقتك.');
                 markAutoReplied(from, 'stop');
             }
-            console.log(`⛔ تم إلغاء اشتراك العميل بنجاح: ${from}`);
+            console.log(`⛔ تم إلغاء اشتراك العميل واستبعاده بنجاح: ${from}`);
             return;
         }
 
@@ -1035,33 +1038,21 @@ client.on('message', async msg => {
             return;
         }
 
-        // 4. طلب الكتالوج أو أي رد إيجابي من العميل — يُرسل له الكتالوج الخاص بفئته
-        // ─────────────────────────────────────────────────────────────────────────────
-        // يشمل: طلب صريح للكتالوج / الأسعار، أو أي كلمة إيجابية / موافقة / اهتمام
-        const POSITIVE_KEYWORDS = new RegExp(
-            '^(' +
-            // طلب الكتالوج صراحةً
-            'كتالوج|كتالوجات|الكتالوج|اسعار|أسعار|الاسعار|الأسعار|قائمة الأسعار|عروض الجملة|' +
-            'عايز كتالوج|ابعتلي الكتالوج|ممكن الكتالوج|ممكن الأسعار|ابعت الأسعار|' +
-            // موافقة وإيجابية بالعربية
-            'نعم|اه|اهه|أه|ايوه|اوك|تمام|موافق|موافقة|مهتم|مهتمة|اهتمام|' +
-            'يسعدني|يسعدنا|ممتاز|رائع|جيد|حلو|كويس|عظيم|مبسوط|' +
-            'ابعت|ابعتلي|بعتلنا|ارسل|ارسلي|ارسلوا|ابعتوا|' +
-            'عاوز|عايز|عايزة|عاوزة|اريد|أريد|محتاج|محتاجة|' +
-            'تفضل|اتفضل|اتفضلوا|تكرم|' +
-            'اشتري|اشترى|نشتري|بنشتري|طلب|طلبية|نطلب|عايزين نطلب|' +
-            'خبرني|خبرنا|وضحلي|وريني|اعرف|نعرف|' +
-            // موافقة بالإنجليزية
-            'yes|ok|okay|sure|interested|please|send|go|great|good|thanks|fine' +
-            ')$',
-            'i'
-        );
-
-        if (POSITIVE_KEYWORDS.test(lower.trim())) {
+        // 4. طلب الكتالوج أو أي رد إيجابي من العميل — يُرسل له الكتالوج الخاص بفئته ويُحفظ في المهتمين
+        if (whatsappLeads.isPositiveInterestMessage(text)) {
             // تحديد الكتالوج الملائم بحسب قطاع العميل المسجل في contacted_numbers.json
             const contactedMap = loadContacted();
             const contactInfo = contactedMap.get(from);
             const sector = (contactInfo && contactInfo.sector) ? contactInfo.sector.toLowerCase() : '';
+            let resolvedPhone = '';
+            let resolvedName = (contactInfo && contactInfo.name) || '';
+            try {
+                const contact = await msg.getContact();
+                if (contact) {
+                    resolvedPhone = contact.number || '';
+                    resolvedName = resolvedName || contact.pushname || contact.name || '';
+                }
+            } catch (_) {}
 
             let category = 'hotels'; // افتراضي
             let categoryLabel = 'الفنادق والتوريدات';
@@ -1083,13 +1074,25 @@ client.on('message', async msg => {
                 categoryLabel = 'الشركات والمقرات الإدارية';
             }
 
+            const blacklist = getList(BLACKLIST_FILE);
+            whatsappLeads.recordInterestedLead(INTERESTED_FILE, {
+                chatId: from,
+                phone: resolvedPhone,
+                name: resolvedName,
+                sector: contactInfo?.sector || categoryLabel,
+                categoryLabel,
+                replyText: text,
+                replyType: 'catalog_interest',
+                lastSentDate: contactInfo?.lastSentDate || '',
+            }, blacklist);
+
             const catalogText = getCatalogText(category);
 
             // رسالة ترحيب قبل الكتالوج تعكس تقدير الاهتمام
             const introMsg = `شكراً جزيلاً لاهتمام حضرتكم! 🌟\nيسعدنا مشاركتكم كتالوج ${categoryLabel} المخصص مع أفضل أسعارنا الحالية:`;
             const fullReply = introMsg + '\n\n' + catalogText + '\n\n(للإلغاء في أي وقت: أرسل إيقاف)';
 
-            console.log(`📤 [رد إيجابي من ${from}]: "${text}" — جاري إرسال الكتالوج (فئة: ${categoryLabel})...`);
+            console.log(`📤 [رد إيجابي من ${from}]: "${text}" — جاري إرسال الكتالوج وحفظ العميل بالمهتمين (فئة: ${categoryLabel})...`);
             await sendHumanDelayedReply(msg, fullReply, from, 'catalog');
             return;
         }
@@ -1097,6 +1100,17 @@ client.on('message', async msg => {
         // 5. استفسار صريح عن عمل الماميز والعمولة
         const MOMS_KEYWORDS = /شغل من البيت|شغل الماميز|تسويق بالعمولة|عايزة اشتغل من البيت/i;
         if (MOMS_KEYWORDS.test(lower)) {
+            const contactedMap = loadContacted();
+            const contactInfo = contactedMap.get(from);
+            whatsappLeads.recordInterestedLead(INTERESTED_FILE, {
+                chatId: from,
+                name: contactInfo?.name || '',
+                sector: 'الماميز والعمل من المنزل',
+                categoryLabel: 'الماميز والعمل من المنزل',
+                replyText: text,
+                replyType: 'moms_affiliate',
+                lastSentDate: contactInfo?.lastSentDate || '',
+            }, getList(BLACKLIST_FILE));
             const momsReply = 'أهلاً بكِ في عائلة "الزمردة كوزماتيكس"! 🌸\nنوفر فرص عمل حر من المنزل بعمولات تصاعدية ممتازة على منتجات العناية والورقيات والمعطرات.\nللتسجيل، يرجى تزويدنا بـ: (الاسم الثلاثي - المحافظة).';
             await sendHumanDelayedReply(msg, momsReply, from, 'moms');
             return;
@@ -1266,7 +1280,19 @@ async function startHotelsSuppliesCampaign() {
         }
     }
 
-    console.log(`\n🎉 اكتملت حملة الفنادق والتوريدات بالكامل! إجمالي المرسل في هذه الجلسة: ${sentInSession}`);
+    console.log(`\n🎉 اكتملت دورة حملة الواتساب الكاملة! إجمالي المرسل في هذه الجلسة: ${sentInSession}`);
+    try {
+        const exported = whatsappLeads.exportInterestedLeadsToExcel({
+            contactedFile: CONTACTED_FILE,
+            inboundFile: INBOUND_FILE,
+            interestedFile: INTERESTED_FILE,
+            blacklistFile: BLACKLIST_FILE,
+            outputXlsxPath: INTERESTED_XLSX,
+        });
+        console.log(`📊 [تصدير المهتمين]: تم تجميع وحفظ (${exported.count}) عميل مهتم في الشيت: ${path.basename(exported.outputXlsxPath)}`);
+    } catch (err) {
+        console.error('⚠️ تعذر تصدير شيت العملاء المهتمين:', err.message);
+    }
 }
 
 async function handleBrowserFatal(reason) {
@@ -1283,6 +1309,18 @@ async function handleBrowserFatal(reason) {
     ) {
         await shutdownAndRestart('🔄 تنظيف جلسة المتصفح المعلقة قبل إعادة التشغيل...');
     }
+}
+
+if (process.argv.includes('--export-interested')) {
+    const exported = whatsappLeads.exportInterestedLeadsToExcel({
+        contactedFile: CONTACTED_FILE,
+        inboundFile: INBOUND_FILE,
+        interestedFile: INTERESTED_FILE,
+        blacklistFile: BLACKLIST_FILE,
+        outputXlsxPath: INTERESTED_XLSX,
+    });
+    console.log(`📊 تم تصدير ${exported.count} عميل مهتم إلى: ${exported.outputXlsxPath}`);
+    process.exit(0);
 }
 
 process.on('unhandledRejection', handleBrowserFatal);

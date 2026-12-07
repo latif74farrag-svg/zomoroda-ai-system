@@ -26,7 +26,14 @@
     "rehearse": "node scripts/rehearse.js",
     "facebook:autopilot": "node --env-file-if-exists=.env scripts/facebook_autopilot.js",
     "social:campaign": "node --env-file-if-exists=.env scripts/run_social_campaign.js",
-    "elsupplier:agent": "node --env-file-if-exists=.env scripts/elsupplier_agent.js"
+    "elsupplier:agent": "node --env-file-if-exists=.env scripts/elsupplier_agent.js",
+    "whatsapp:agent": "node --env-file-if-exists=.env scripts/hotels_supplies_campaign.js",
+    "whatsapp:export-interested": "node scripts/hotels_supplies_campaign.js --export-interested",
+    "facebook:agent": "node --env-file-if-exists=.env scripts/agents/facebook_agent.js",
+    "instagram:agent": "node --env-file-if-exists=.env scripts/agents/instagram_agent.js",
+    "telegram:agent": "node --env-file-if-exists=.env scripts/agents/telegram_agent.js",
+    "linkedin:agent": "node --env-file-if-exists=.env scripts/agents/linkedin_agent.js",
+    "tiktok:agent": "node --env-file-if-exists=.env scripts/agents/tiktok_agent.js"
   },
   "engines": {
     "node": ">=22.20.0"
