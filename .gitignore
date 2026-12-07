@@ -21,8 +21,6 @@ facebook_browser_session/
 backups/
 coverage/
 test-results/
-/generated/
-/drafts/
 
 # Logs & Runtime State
 npm-debug.log*
