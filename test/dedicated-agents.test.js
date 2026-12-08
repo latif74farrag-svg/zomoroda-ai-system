@@ -12,6 +12,8 @@ const instagramAgent = require('../scripts/agents/instagram_agent');
 const telegramAgent = require('../scripts/agents/telegram_agent');
 const linkedinAgent = require('../scripts/agents/linkedin_agent');
 const tiktokAgent = require('../scripts/agents/tiktok_agent');
+const exportMod = require('../lib/agents/export-procurement');
+const emailAgent = require('../scripts/agents/email_agent');
 
 test('whatsapp-leads distinguishes positive interest, opt-out, and third-party auto-replies', () => {
   assert.equal(whatsappLeads.isPositiveInterestMessage('كتالوج'), true);
@@ -96,4 +98,54 @@ test('all five dedicated social platform agents execute clean dry-run cycles ind
   assert.ok(facebookAgent.GROUP_SEARCH_QUERIES.some((q) => q.audience.includes('الماميز')));
   assert.ok(facebookAgent.GROUP_SEARCH_QUERIES.some((q) => q.audience.includes('الطلبة')));
   assert.ok(facebookAgent.GROUP_SEARCH_QUERIES.some((q) => q.audience.includes('العمل من المنزل')));
+});
+
+test('whatsapp-leads extracts targets from new multi-header customer sheet and normalizes spaced Salon numbers', () => {
+  const { allTargets, fileStats } = whatsappLeads.loadCampaignTargets();
+  assert.ok(fileStats.some((s) => s.file.includes('عملاء _ منظفات')), 'expected new customer Excel to load');
+  assert.ok(allTargets.length >= 600, `expected >= 600 unique targets, got ${allTargets.length}`);
+  assert.equal(whatsappLeads.normalizeWhatsAppChatId('0 11 10780550'), '201110780550@c.us');
+});
+
+test('export-procurement has 10 Arabic and 10 English messages covering 1-160 wipes, Private Label, 20+ countries, and sector catalog routing', () => {
+  assert.equal(exportMod.EXPORT_TEMPLATES_AR.length, 10);
+  assert.equal(exportMod.EXPORT_TEMPLATES_EN.length, 10);
+
+  for (let i = 0; i < 10; i++) {
+    const ar = exportMod.buildExportWelcomeMessage({ name: 'فندق الرياض', sector: 'hotels', country: 'Saudi Arabia' }, i);
+    assert.equal(ar.language, 'ar');
+    assert.match(ar.body, /1.*160|160/);
+    assert.match(ar.body, /Private Label/i);
+    assert.match(ar.body, /20/);
+    assert.match(path.basename(ar.catalogPdfPath), /الفنادق/);
+
+    const en = exportMod.buildExportWelcomeMessage({ name: 'Safari Distributors Ltd', sector: 'distribution', country: 'Kenya', region: 'africa_non_arab' }, i);
+    assert.equal(en.language, 'en');
+    assert.match(en.body, /1.*160|160/);
+    assert.match(en.body, /Private Label/i);
+    assert.match(en.body, /20/);
+    assert.match(path.basename(en.catalogPdfPath), /شركات التوزيع/);
+  }
+
+  const pharmacy = exportMod.buildExportWelcomeMessage({ name: 'صيدلية الشفاء', sector: 'pharmacies', country: 'Jordan' }, 0);
+  assert.match(path.basename(pharmacy.catalogPdfPath), /الصيدليات/);
+});
+
+test('emailAgent loads targets from local workbooks and enforces strict 30-day deduplication', () => {
+  const targets = emailAgent.loadEmailCampaignTargets();
+  assert.ok(targets.length >= 200, `expected >= 200 unique email targets, got ${targets.length}`);
+
+  const now = Date.UTC(2026, 11, 8, 12, 0, 0);
+  const history = {
+    'recent@hotel.com': new Date(now - 29 * 86400000).toISOString(),
+    'CAIGN_info@hilton.com': new Date(now - 6 * 86400000).toISOString(),
+    'old@hotel.com': new Date(now - 31 * 86400000).toISOString(),
+  };
+  const bl = new Set(['optedout@hotel.com']);
+
+  assert.equal(emailAgent.canSendEmail30Days('recent@hotel.com', history, bl, now), false);
+  assert.equal(emailAgent.canSendEmail30Days('caign_info@hilton.com', history, bl, now), false);
+  assert.equal(emailAgent.canSendEmail30Days('old@hotel.com', history, bl, now), true);
+  assert.equal(emailAgent.canSendEmail30Days('optedout@hotel.com', history, bl, now), false);
+  assert.equal(emailAgent.canSendEmail30Days('fresh@hotel.com', history, bl, now), true);
 });

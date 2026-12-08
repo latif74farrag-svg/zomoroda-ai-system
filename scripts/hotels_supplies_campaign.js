@@ -829,20 +829,7 @@ function checkEligibility(chatId, contactedMap, blacklist) {
 }
 
 function cleanPhone(raw) {
-    if (!raw) return null;
-    const rawStr = String(raw).trim();
-    // إذا احتوت الخلية على أكثر من رقم مفصول بشرطة أو سلاش أو مسافة، نستخرج أول رقم موبايل مصري صحيح أولاً
-    const mobileMatch = rawStr.match(/(?:^|\D)(?:\+?2)?(01[0125]\d{8})(?!\d)/);
-    if (mobileMatch) return '2' + mobileMatch[1] + '@c.us';
-
-    let s = rawStr.replace(/\D/g, '');
-    if (s.startsWith('002')) s = s.slice(3);
-    if (s.startsWith('20') && s.length === 12) return s + '@c.us';
-    if (s.startsWith('01') && s.length === 11) return '2' + s + '@c.us';
-    if (s.startsWith('1') && s.length === 10) return '20' + s + '@c.us';
-    // تجنب دمج عدة أرقام طويلة (> 15 رقم) لأنها تسبب أخطاء وتوقفاً في المتصفح
-    if (s.length >= 10 && s.length <= 15) return (s.startsWith('20') ? s : '20' + s) + '@c.us';
-    return null;
+    return whatsappLeads.normalizeWhatsAppChatId(raw);
 }
 
 function isWorkingHours() {
@@ -1139,38 +1126,12 @@ client.on('ready', async () => {
 
 async function startHotelsSuppliesCampaign() {
     console.log('📋 فحص ملفات الحملة...');
-    const files = [
-        path.join(__dirname, '..', 'فنادق.xlsx'),
-        path.join(__dirname, '..', 'توريدات.xlsx')
-    ];
+    const { allTargets, fileStats } = whatsappLeads.loadCampaignTargets(path.join(__dirname, '..'));
+    for (const st of fileStats) {
+        console.log(`  ✓ تم قراءة: ${st.file} (${st.extracted} رقم إجمالاً | ${st.uniqueAdded} رقم فريد جديد)`);
+    }
 
-    let allTargets = [];
-    const seenPhones = new Set(); // ✅ حماية من تكرار نفس الرقم من ملفين مختلفين
-    files.forEach(f => {
-        if (fs.existsSync(f)) {
-            const wb = XLSX.readFile(f);
-            const sheet = wb.Sheets[wb.SheetNames[0]];
-            const rows = XLSX.utils.sheet_to_json(sheet);
-            console.log(`  ✓ تم قراءة: ${path.basename(f)} (${rows.length} جهة)`);
-            rows.forEach(r => {
-                const phone = r['رقم الهاتف'] || r['هاتف (موبايل/واتساب)'] || r.Phone || r.Mobile;
-                const name = r['اسم الجهة / الشركة'] || r['اسم الجهة'] || r.Name || '';
-                const sector = r['القطاع / التصنيف'] || r['القطاع'] || '';
-                if (phone) {
-                    // تنظيف الرقم للفحص المبكر من التكرار
-                    const cleanedForCheck = String(phone).replace(/\D/g, '');
-                    if (!seenPhones.has(cleanedForCheck)) {
-                        seenPhones.add(cleanedForCheck);
-                        allTargets.push({ name, sector, rawPhone: phone, file: path.basename(f) });
-                    } else {
-                        console.log(`⚠️ [تخطي مكرر]: الرقم ${cleanedForCheck} موجود في أكثر من ملف، يُكتفى بأول ظهور.`);
-                    }
-                }
-            });
-        }
-    });
-
-    console.log(`📊 إجمالي الأرقام المستخرجة: ${allTargets.length}`);
+    console.log(`📊 إجمالي الأرقام الفريدة المستخرجة: ${allTargets.length}`);
     const contactedMap = loadContacted();
     const blacklist = getList(BLACKLIST_FILE);
 

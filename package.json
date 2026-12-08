@@ -29,6 +29,7 @@
     "elsupplier:agent": "node --env-file-if-exists=.env scripts/elsupplier_agent.js",
     "whatsapp:agent": "node --env-file-if-exists=.env scripts/hotels_supplies_campaign.js",
     "whatsapp:export-interested": "node scripts/hotels_supplies_campaign.js --export-interested",
+    "email:agent": "node --env-file-if-exists=.env scripts/agents/email_agent.js",
     "facebook:agent": "node --env-file-if-exists=.env scripts/agents/facebook_agent.js",
     "instagram:agent": "node --env-file-if-exists=.env scripts/agents/instagram_agent.js",
     "telegram:agent": "node --env-file-if-exists=.env scripts/agents/telegram_agent.js",

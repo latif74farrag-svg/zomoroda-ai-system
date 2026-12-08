@@ -97,7 +97,7 @@ module.exports = {
     },
     {
       name: "zomoroda-email",
-      script: "./run_email.js",
+      script: "./scripts/agents/email_agent.js",
       exec_mode: "fork",
       instances: 1,
       autorestart: true,
