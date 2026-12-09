@@ -28,7 +28,8 @@ Date: 2026-11-28. Companion to `plan.md`. This file records what exists in the r
 These stay out of any "completed" claim.
 
 - No real provider verification. WhatsApp, SMTP delivery events, Meta and Telegram still rely on the existing channel code; no new send test, no IMAP, no bounce handling was added in this change.
-- No new price, discount, commission, purchase-order, payment or invoice write tool. `pricing.simulate` and `procurement.report` are read/simulation only.
+- No new price, discount, commission, purchase-order, payment or invoice write tool. `pricing.simulate`, `pricing.quote` and `procurement.report` are read/simulation only.
+- No VerQuote API/browser integration. Distribution quote generation currently saves internal pricing evidence only; it does not create or submit an offer on VerQuote.
 - No customer merge/delete operation in the new runtime (unsupported by design until a reviewed domain operation exists).
 - Excel: existing import paths unchanged. No production XLSX parser decision was made.
 - PostgreSQL not adopted; sql.js locally and Turso in production remain the engines (see plan section 1).
@@ -56,3 +57,11 @@ These stay out of any "completed" claim.
 - skipped: pricing and crm need an input (product and cost, lead and note), and any manually paused agent.
 - Migration 18 unpauses the five commander agents that migration 17 had created paused. The global switch and per-agent pause still apply.
 - Repeated clicks in the same hour create no duplicate proposals or tasks.
+
+## Distribution quote drafts (2026-12-08)
+
+- Added the allowlisted `pricing.quote` task. It reads a selected item from the imported `distribution` price list and calculates carton prices using the before-tax distribution price: 1–49 cartons +20%, 50–100 +10%, 101+ base price.
+- Quote drafts are saved as task results with source period and workbook provenance. They do not update a price list, send a message, or publish to VerQuote.
+- The task form exposes the imported distribution items and explicitly reports that VerQuote is not connected.
+- Updated the price importer workbook names to match the November 2026 files in the workspace.
+- Verified: `node --test test/commander.test.js` (8 passed), `npm run check`, `node --check` on changed JavaScript, and `npm run prices:import` dry-run (62 distribution items; no database writes).

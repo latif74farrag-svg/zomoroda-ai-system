@@ -35,6 +35,39 @@ test('commander migration replay, routing, immutable idempotency and allowlist',
     assert.equal((await db.execute("SELECT price FROM store_products WHERE id='p1'")).rows[0].price, 10.15);
     assert.equal((await commander.detail(db, task.id)).events.at(-1).to_status, 'COMPLETED');
 });
+test('distribution quote drafts use quantity tiers and never change the price list', async t => {
+    const { db } = await setup(t);
+    await db.execute({
+        sql: "INSERT INTO price_list_items(list,item_key,period,name,brand,carton_minor,source,updated_at) VALUES ('distribution','sku-quote-1','2026-11','رونزا 120 منديل','Ronza',10000,'distribution-test.xlsx',?)",
+        args: [NOW]
+    });
+    const expected = [
+        [49, 2000, 12000, 588000],
+        [50, 1000, 11000, 550000],
+        [100, 1000, 11000, 1100000],
+        [101, 0, 10000, 1010000]
+    ];
+    for (const [quantityCartons, markupBps, quoteUnitMinor, subtotalMinor] of expected) {
+        const task = await commander.create(db, {
+            type: 'pricing.quote',
+            input: { itemKey: 'sku-quote-1', quantityCartons }
+        }, 'staff', `quote-quantity-${quantityCartons}`, NOW);
+        await work(db);
+        const completed = await read(db, task.id);
+        assert.equal(completed.status, 'COMPLETED');
+        assert.deepEqual(
+            [completed.result.markup_bps, completed.result.quote_unit_minor, completed.result.subtotal_minor],
+            [markupBps, quoteUnitMinor, subtotalMinor]
+        );
+        assert.equal(completed.result.effect, 'quote_draft_only');
+        assert.equal(completed.result.external_submission, 'not_connected');
+    }
+    assert.equal((await db.execute("SELECT carton_minor FROM price_list_items WHERE list='distribution' AND item_key='sku-quote-1'")).rows[0].carton_minor, 10000);
+    await assert.rejects(commander.create(db, {
+        type: 'pricing.quote',
+        input: { itemKey: 'sku-quote-1', quantityCartons: 0 }
+    }, 'staff', 'quote-invalid-quantity', NOW), { status: 400 });
+});
 test('CRM writes once, records provenance, preserves opt-out and actual contact history', async t => {
     const { db, lead } = await setup(t);
     await db.execute('UPDATE leads SET opted_out=1,last_contact_at=123');
@@ -144,6 +177,6 @@ test('reports reconcile sales, collections, sectors and stock and disclose missi
     assert.equal((await read(db, coverage.id)).result.sectors[0].leads, 1);
     assert.equal((await read(db, procurement.id)).result.effect, 'report_only');
     const overview = await commander.overview(db, NOW + 1);
-    assert.equal(overview.types.length, 8);
+    assert.equal(overview.types.length, 9);
     assert.ok(overview.metrics.every(m => m.execution_cost_minor === null));
 });

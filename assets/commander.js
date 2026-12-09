@@ -17,7 +17,7 @@
     function selectField(name, label, items, describe) {
         var select = node('select'); select.name = name; select.required = true;
         select.appendChild(new Option('اختر…', ''));
-        items.forEach(function (item) { select.appendChild(new Option(describe(item), item.id)); });
+        items.forEach(function (item) { select.appendChild(new Option(describe(item), item.id || item.item_key)); });
         field(label, select);
     }
     function field(label, input) {
@@ -35,11 +35,33 @@
         requestKey = null;
         byId('fields').replaceChildren();
         var type = byId('type').value;
+        if (type === 'trade.market_report') {
+            var observations = inputField('observationsJson', 'بيانات الأسواق (JSON)', 'textarea');
+            observations.placeholder = '[{"productCode":"330790","market":"Saudi Arabia","importsUsd":34312240,"exportPotentialUsd":120000,"actualExportsUsd":50000,"year":2024,"sourceUrl":"https://www.trademap.org/"}]';
+            var companies = inputField('companiesJson', 'الشركات المرشحة (JSON اختياري)', 'textarea');
+            companies.required = false;
+            companies.placeholder = '[{"name":"اسم الشركة","country":"Saudi Arabia","role":"موزع","products":"مناديل مبللة","sourceUrl":"https://example.com/","contactUrl":"https://example.com/contact"}]';
+            var links = node('p', 'افتح الأداتين، نزّل أو انسخ النتائج، ثم ألصق القيم وروابط مصادرها هنا. لا تدخل كلمة مرور أو رابط جلسة.');
+            var linkMap = [['Export Potential Map', 'https://exportpotential.intracen.org/en/'], ['Trade Map', 'https://www.trademap.org/']];
+            linkMap.forEach(function (entry, index) { if (index) links.appendChild(document.createTextNode(' · ')); var anchor = node('a', entry[0]); anchor.href = entry[1]; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer'; links.appendChild(anchor); });
+            byId('fields').appendChild(links);
+        }
         if (type === 'manager.report' || type === 'bi.report') inputField('days', 'الفترة بالأيام', 'number', 1, 90).min = 1;
         if (type === 'pricing.simulate') {
             selectField('productId', 'المنتج', options.products || [], function (p) { return p.name; });
             inputField('costMinor', 'تكلفة الوحدة بالقروش', 'number');
             inputField('discountBps', 'الخصم (100 = 1٪)', 'number', 0, 10000);
+        }
+        if (type === 'pricing.quote') {
+            var distributionItems = options.distributionItems || [];
+            if (!distributionItems.length) {
+                byId('fields').appendChild(node('p', 'قائمة أسعار التوزيع غير مستوردة بعد. حدّث القائمة بعد استيراد الأسعار.'));
+            }
+            selectField('itemKey', 'صنف من قائمة التوزيع', distributionItems, function (item) {
+                var price = Number(item.carton_minor) / 100;
+                return item.name + (item.brand ? ' — ' + item.brand : '') + ' — ' + price.toFixed(2) + ' ج.م/كرتونة';
+            });
+            inputField('quantityCartons', 'الكمية بالكرتونة', 'number', 1, 10000).min = 1;
         }
         if (type === 'crm.note' || type === 'crm.create_opportunity') {
             selectField('leadId', 'العميل (آخر 300 سجل)', options.leads || [], function (l) { return (l.name || 'عميل') + ' — ' + l.contact; });
@@ -53,7 +75,9 @@
             field('المرحلة الجديدة', stage); inputField('valueMinor', 'القيمة بالقروش', 'number', 0);
         }
         var tool = types.find(function (t) { return t.type === type; });
-        byId('policy').textContent = tool && tool.approval ? 'ستُعرض البيانات للمراجعة قبل أي تحديث.' : 'تُنفذ هذه المهمة داخلياً عند تشغيل الوكيل ومعالجة الطابور.';
+        byId('policy').textContent = type === 'pricing.quote'
+            ? 'مسودة داخلية فقط: 1–49 بزيادة 20٪، 50–100 بزيادة 10٪، وأكثر من 100 بسعر التوزيع. الأسعار قبل الضريبة. لا يوجد اتصال مباشر بـ VerQuote ولا يتم إرسال العرض أو تعديل الأسعار.'
+            : tool && tool.approval ? 'ستُعرض البيانات للمراجعة قبل أي تحديث.' : 'تُنفذ هذه المهمة داخلياً عند تشغيل الوكيل ومعالجة الطابور.';
     }
     function button(label, action) {
         var el = node('button', label); el.type = 'button'; el.className = 'btn';
@@ -102,6 +126,11 @@
                 try {
                     var input = {}, form = byId('form');
                     byId('fields').querySelectorAll('[name]').forEach(function (el) { input[el.name] = el.type === 'number' ? Number(el.value) : el.value; });
+                    if (byId('type').value === 'trade.market_report') {
+                        input.observations = JSON.parse(input.observationsJson);
+                        input.companies = input.companiesJson.trim() ? JSON.parse(input.companiesJson) : [];
+                        delete input.observationsJson; delete input.companiesJson;
+                    }
                     if (byId('type').value === 'crm.update_opportunity') { var opportunity = options.opportunities.find(function (o) { return o.id === input.opportunityId; }); if (!opportunity) throw new Error('حدّث القوائم ثم اختر فرصة بيع.'); input.expectedUpdatedAt = Number(opportunity.updated_at); }
                     var body = { type: byId('type').value, input: input, priority: Number(form.elements.priority.value) };
                     if (form.elements.dependsOn.value.trim()) body.dependsOn = form.elements.dependsOn.value.trim();

@@ -47,7 +47,7 @@ Stable keys preserve existing controls and historical audit entries. The request
 | 13 | email | Email channel | Existing SMTP/outbox; IMAP, bounce/event verification still required |
 | 14 | social | Social inbox | Existing signed Meta/Telegram intake and approved replies |
 | 15 | scraper | Lead research | Existing standalone research; source review and provider validation remain necessary |
-| 16 | pricing | Profitability | Add deterministic simulation using explicit cost and current catalog price; no price write |
+| 16 | pricing | Profitability and distribution quote drafts | Deterministic simulation and internal quote drafts from the imported distribution list; no price write or external submission |
 | 17 | bi | Business intelligence | Add stored reports computed from operational records; no fabricated ROI |
 | 18 | crm | Customer relations | Reuse unique leads; add notes and sales opportunities with history |
 | 19 | distribution | Distribution development | Add sector coverage counts; geographical coverage unavailable without region data |
@@ -95,7 +95,7 @@ Lead journey: existing research/import → reviewed data-quality proposal → un
 
 | Action | Policy | Evidence |
 |---|---|---|
-| Reports, classification previews, price simulation | Automatic, bounded reads | Stored inputs, source tables, as-of time, output |
+| Reports, classification previews, price simulation and quote drafts | Automatic, bounded reads | Stored inputs, source tables, as-of time, output; quote drafts are not sent externally |
 | CRM note / opportunity creation | Internal automatic | Unique task-linked persisted record |
 | CRM opportunity stage/value update | Human review in new engine | Exact opportunity input and staff decision |
 | Campaign send / publication | Existing staff review + Guardian + channel checks | Provider ID / accepted response; delivered only after delivery event |
@@ -113,7 +113,7 @@ Excel already has import paths and provenance in `price_list_items` and imported
 
 ## 8. Agent permissions matrix
 
-Business agents 01–15 retain their existing allowlists. New keys are controls for real tools only: manager→manager.report, pricing→pricing.simulate, bi→bi.report, crm→crm.note/create_opportunity/update_opportunity, distribution→distribution.report, procurement→procurement.report. New keys start individually paused. The global switch retains its current value. No tool can impersonate another agent or staff member. Pricing/procurement results are sensitive and use admin-only `agents` access.
+Business agents 01–15 retain their existing allowlists. New keys are controls for real tools only: manager→manager.report, pricing→pricing.simulate and pricing.quote, bi→bi.report, crm→crm.note/create_opportunity/update_opportunity, distribution→distribution.report, procurement→procurement.report. New keys start individually paused. The global switch retains its current value. No tool can impersonate another agent or staff member. Pricing/procurement results are sensitive and use admin-only `agents` access.
 
 ## 9. Dashboard design
 
@@ -121,7 +121,7 @@ Extend `/store/agents` using the existing Arabic RTL shell. Follow the supplied 
 
 ## 10. Test cases
 
-Use in-memory sql.js and synthetic data. Cover migration replay, type routing and allowlist rejection, immutable approval, RBAC/CSRF, priority, scheduling, dependencies, global/per-agent pause, expiry, duplicate keys and key conflicts, bounded retries, transactional failure rollback, no duplicate CRM record after replay, pricing integer arithmetic, report reconciliation, stock provenance, and event history. Run existing `npm test` and `npm run check`. Provider smoke tests remain outstanding until isolated provider credentials and test recipients exist; passing mocks is not provider verification.
+Use in-memory sql.js and synthetic data. Cover migration replay, type routing and allowlist rejection, immutable approval, RBAC/CSRF, priority, scheduling, dependencies, global/per-agent pause, expiry, duplicate keys and key conflicts, bounded retries, transactional failure rollback, no duplicate CRM record after replay, pricing integer arithmetic and distribution quote tier boundaries (49/50/100/101 cartons), report reconciliation, stock provenance, and event history. Run existing `npm test` and `npm run check`. Provider smoke tests remain outstanding until isolated provider credentials and test recipients exist; passing mocks is not provider verification.
 
 ## 11. Deployment plan
 

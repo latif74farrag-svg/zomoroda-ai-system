@@ -1,5 +1,15 @@
 [
   {
+    "id": "esc_1796726631523_805",
+    "senderId": "fb_user_9988",
+    "customerName": "فندق شيراتون القاهرة",
+    "channel": "messenger",
+    "messageText": "محتاجين طلبية ضخمة وعقد سنوي وفيه تفاوض على سعر خاص وخصم إضافي؟",
+    "timestamp": "2026-12-08T10:43:51.523Z",
+    "status": "pending_management_review",
+    "assignedTo": "أ. عبد اللطيف فراج (المدير المسؤول)"
+  },
+  {
     "id": "esc_1796663688896_69",
     "senderId": "fb_user_9988",
     "customerName": "فندق شيراتون القاهرة",
