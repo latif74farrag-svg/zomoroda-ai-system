@@ -178,3 +178,47 @@ test('WhatsApp entity name detection rejects generic labels and omits unconfirme
     'إلى أصحاب صالون جلامور المميز،'
   );
 });
+
+test('export-agent sorts wet wipes importers from closest to Egypt to farthest and exports complete Excel schema', async () => {
+  const os = require('os');
+  const XLSX = require('xlsx');
+  const exportAgentLib = require('../lib/agents/export-agent');
+  const exportRunner = require('../scripts/agents/export_agent');
+
+  assert.equal(exportAgentLib.TRADE_PORTALS.tassdir.profileUrl, 'https://tassdir.com/store_profile.php');
+  assert.ok(exportAgentLib.WET_WIPES_HS_CODES.some((h) => h.code === '3307'));
+  assert.ok(exportAgentLib.WET_WIPES_HS_CODES.some((h) => h.code === '3401'));
+
+  const outPath = path.join(os.tmpdir(), `zomoroda-export-test-${Date.now()}.xlsx`);
+  try {
+    const built = exportAgentLib.buildSortedWetWipesImportersSheet([], outPath);
+    assert.ok(built.totalCompanies >= 40);
+    assert.equal(built.companies[0].rawCountry, 'Jordan');
+    assert.ok(
+      built.companies[0].distanceKmFromEgypt < built.companies[built.companies.length - 1].distanceKmFromEgypt
+    );
+
+    const wb = XLSX.readFile(outPath);
+    assert.ok(wb.SheetNames.includes('مستوردو المناديل المبللة'));
+    assert.ok(wb.SheetNames.includes('أكواد التصدير HS'));
+
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets['مستوردو المناديل المبللة']);
+    assert.ok(rows.length >= 40);
+    const first = rows[0];
+    assert.ok('البلد' in first);
+    assert.ok('اسم الشركة' in first);
+    assert.ok('الويب سايت' in first);
+    assert.ok('الإيميل' in first);
+    assert.ok('رقم التواصل' in first);
+
+    const distances = rows.map((r) => Number(r['المسافة التقريبية من مصر (كم)']));
+    for (let i = 1; i < distances.length; i++) {
+      assert.ok(distances[i] >= distances[i - 1], `Expected monotonic distance sort at row ${i}`);
+    }
+
+    const cycle = await exportRunner.runExportCycle({ dryRun: true, once: true });
+    assert.ok(cycle.totalImporters >= 40);
+  } finally {
+    if (fs.existsSync(outPath)) fs.unlinkSync(outPath);
+  }
+});
