@@ -149,3 +149,32 @@ test('emailAgent loads targets from local workbooks and enforces strict 30-day d
   assert.equal(emailAgent.canSendEmail30Days('optedout@hotel.com', history, bl, now), false);
   assert.equal(emailAgent.canSendEmail30Days('fresh@hotel.com', history, bl, now), true);
 });
+
+test('WhatsApp entity name detection rejects generic labels and omits unconfirmed names cleanly', () => {
+  assert.equal(whatsappLeads.hasConfirmedEntityName('salon'), false);
+  assert.equal(whatsappLeads.hasConfirmedEntityName(''), false);
+  assert.equal(whatsappLeads.hasConfirmedEntityName('غير محدد'), false);
+  assert.equal(whatsappLeads.hasConfirmedEntityName('فندق النيل'), true);
+  assert.equal(whatsappLeads.hasConfirmedEntityName('جلامور بيوتي'), true);
+
+  assert.equal(
+    whatsappLeads.renderTemplateWithTargetName('إلى أصحاب صالون [اسم_الجهة] المميز،', 'salon'),
+    'إلى أصحاب الصالونات ومراكز التجميل المميزة،'
+  );
+  assert.equal(
+    whatsappLeads.renderTemplateWithTargetName('أهلاً بكم في [اسم_الجهة] الرائعة،', 'salon'),
+    'أهلاً بحضراتكم،'
+  );
+  assert.equal(
+    whatsappLeads.renderTemplateWithTargetName('[اسم_الجهة] — نتشرف بالتواصل معكم.', ''),
+    'نتشرف بالتواصل معكم.'
+  );
+  assert.equal(
+    whatsappLeads.renderTemplateWithTargetName('إلى أصحاب صالون [اسم_الجهة] المميز،', 'صالون لافندر'),
+    'إلى أصحاب صالون لافندر المميز،'
+  );
+  assert.equal(
+    whatsappLeads.renderTemplateWithTargetName('إلى أصحاب صالون [اسم_الجهة] المميز،', 'جلامور'),
+    'إلى أصحاب صالون جلامور المميز،'
+  );
+});

@@ -239,20 +239,18 @@ async function sendHumanDelayedReply(msg, replyText, from, type) {
 function generatePersonalizedMessage(target, index = 0) {
     const rawName = (target.name || '').trim();
     const sector = (target.sector || '').toLowerCase();
-    const nameLower = rawName.toLowerCase();
+    const confirmedName = whatsappLeads.hasConfirmedEntityName(rawName) ? rawName.toLowerCase() : '';
+    const classifyText = `${confirmedName} ${sector}`.trim();
 
-    // استخراج الاسم النظيف بدون ألقاب مكررة
-    const entityName = rawName || 'إدارتكم الموقرة';
-
-    // 1. تحديد فئة الجهة بناءً على الاسم والتصنيف
-    const isHotel = /فندق|hotel|resort|منتجع|سياح|ضيافة/i.test(nameLower + ' ' + sector);
-    const isRestaurant = /مطعم|كافيه|cafe|restaurant|مشويات|أكلات|وجبات/i.test(nameLower + ' ' + sector);
-    const isChef = /شيف|مطبخ|kitchen|chef|طهاة|حلواني/i.test(nameLower + ' ' + sector);
-    const isProcurement = /مشتريات|توريد|تجهيزات|مشتري|purchasing|procurement/i.test(nameLower + ' ' + sector);
-    const isMedical = /مستشفى|عياد|طبي|مركز طبي|صيدل|معمل|hospital|clinic/i.test(nameLower + ' ' + sector);
-    const isSalon = /صالون|كوافير|تجميل|بيوتي|حلاق|salon|spa|مركز تجميل/i.test(nameLower + ' ' + sector);
-    const isWholesale = /جملة|توزيع|مخزن|مستودع|تجارة|trading|wholesale/i.test(nameLower + ' ' + sector);
-    const isCorporate = /شركة|مؤسسة|مكتب|جروب|group|company|للبترول|للهندسة|للمقاولات/i.test(nameLower + ' ' + sector);
+    // 1. تحديد فئة الجهة بدقة بناءً على التصنيف + الاسم المؤكد فقط
+    const isSalon = /صالون|كوافير|تجميل|بيوتي|حلاق|salon|spa|مركز تجميل/i.test(classifyText);
+    const isMedical = /مستشفى|عياد|طبي|مركز طبي|صيدل|معمل|hospital|clinic/i.test(classifyText);
+    const isHotel = /فندق|hotel|resort|منتجع|سياح|ضيافة/i.test(classifyText) && !/فنادق ومطاعم \(غير مصنف\)/i.test(sector);
+    const isRestaurant = /مطعم|كافيه|cafe|restaurant|مشويات|أكلات|وجبات/i.test(classifyText);
+    const isChef = /شيف|مطبخ|kitchen|chef|طهاة|حلواني/i.test(classifyText) && !isHotel;
+    const isProcurement = /مشتريات|توريد|تجهيزات|مشتري|purchasing|procurement|توريدات عمومية/i.test(classifyText);
+    const isWholesale = /جملة|توزيع|مخزن|مستودع|تجارة|trading|wholesale|نظافة ومنظفات|معطرات جو|ورقيات ومناديل/i.test(classifyText);
+    const isCorporate = /شركة|مؤسسة|مكتب|جروب|group|company|للبترول|للهندسة|للمقاولات/i.test(classifyText);
 
     // ─── 10 قوالب لكل فئة، تنوع كامل في الأسلوب والهيكل لضمان عدم رصد النمط ───────────────
 
@@ -743,21 +741,21 @@ function generatePersonalizedMessage(target, index = 0) {
 
     // ─── اختيار القالب بحسب فئة الجهة + تدوير الصيغ لضمان عدم التكرار ──────
     let templatePool;
-    if (isHotel) templatePool = HOTEL_TEMPLATES;
+    if (isSalon) templatePool = SALON_TEMPLATES;
+    else if (isMedical) templatePool = MEDICAL_TEMPLATES;
+    else if (isHotel) templatePool = HOTEL_TEMPLATES;
     else if (isRestaurant) templatePool = RESTAURANT_TEMPLATES;
     else if (isChef) templatePool = CHEF_TEMPLATES;
     else if (isProcurement) templatePool = PROCUREMENT_TEMPLATES;
-    else if (isCorporate) templatePool = CORPORATE_TEMPLATES;
-    else if (isMedical) templatePool = MEDICAL_TEMPLATES;
-    else if (isSalon) templatePool = SALON_TEMPLATES;
     else if (isWholesale) templatePool = WHOLESALE_TEMPLATES;
+    else if (isCorporate) templatePool = CORPORATE_TEMPLATES;
     else templatePool = GENERAL_TEMPLATES;
 
     // تدوير الصيغ داخل الفئة بحسب index لضمان عدم تكرار نفس الصيغة لأرقام متتالية
     const chosenText = templatePool[index % templatePool.length];
 
-    // استبدال رمز [اسم_الجهة] بالاسم الحقيقي وإرفاق خيار الإلغاء المحترم لمنع أي إبلاغ
-    let finalMsg = chosenText.replace(/\[اسم_الجهة\]/g, entityName);
+    // استبدال [اسم_الجهة] بالاسم الحقيقي المؤكد فقط، أو حذفه بصياغة طبيعية إذا كان غير مؤكد
+    let finalMsg = whatsappLeads.renderTemplateWithTargetName(chosenText, rawName);
     if (!finalMsg.includes('إيقاف') && !finalMsg.includes('ايقاف')) {
         finalMsg += '\n\n(للإلغاء في أي وقت: أرسل إيقاف)';
     }
