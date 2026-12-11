@@ -1,0 +1,13 @@
+# Sessions & WhatsApp Auth
+whatsapp_auth/
+whatsapp_session/
+*_session/
+*_session_*/
+supply_session_*
+.wwebjs_auth/
+.wwebjs_cache/
+facebook_browser_session/
+
+# Cookie files
+*cookies.json
+assets/*cookies.json

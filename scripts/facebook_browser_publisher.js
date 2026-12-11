@@ -643,6 +643,7 @@ const platform = args.includes('--whatsapp') ? 'whatsapp' : 'facebook';
         console.log(`📊 حالة جلسة فيسبوك الحالية: ${status.isLoggedIn ? '✅ مسجل دخول بنجاح ومستعد للنشر' : '❌ غير مسجل دخول (يرجى تشغيل --login)'}`);
         console.log(`🔗 الرابط الحالي: ${status.url}`);
         await publisher.closeBrowser();
+        if (!status.isLoggedIn) process.exitCode = 1;
         return;
     }
 

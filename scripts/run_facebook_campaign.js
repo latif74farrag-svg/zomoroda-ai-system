@@ -14,7 +14,7 @@ const { facebookWarmupManager, publisher } = require('../lib/marketing');
 
 async function main() {
     const forcedWeek = process.argv[2] ? parseInt(process.argv[2], 10) : null;
-    const sectorFocus = process.argv[3] || 'moms'; // الافتراضي هو الماميز والعمل من المنزل كما طلبت الإدارة
+    const sectorFocus = process.argv[3] || 'wholesale'; // Zomoroda receives supply content; the moms page remains moms-only.
     const todayStr = new Date().toISOString().slice(0, 10);
 
     console.log(`\n================================================================`);

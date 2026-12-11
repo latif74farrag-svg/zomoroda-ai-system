@@ -155,7 +155,7 @@ test('6. ماسنجر: كشف طلبات التفاوض وتحويلها فور�
     assert.equal(res3.action, 'expired_window');
 });
 
-test('7. مدير إحماء فيسبوك: إدارة القنوات وسلم الإحماء التدريجي (1 -> 2 -> 3 منشورات)', () => {
+test('7. مدير إحماء فيسبوك: إدارة القنوات وحد منشورات يومي ثابت', () => {
     const { facebookWarmupManager } = require('../lib/marketing');
 
     // 1. التحقق من القنوات (حسابين نشطين للحملة: زمرده وماميز، واستبعاد الحساب الشخصي)
@@ -171,30 +171,36 @@ test('7. مدير إحماء فيسبوك: إدارة القنوات وسلم ا
     assert.equal(w1.policy.postsPerDay, 1);
     assert.equal(w1.totalPostsScheduled, 2);
 
-    // 3. التحقق من سياسة الأسبوع 2 (منشورين يومياً لكل قناة نشطة = 4 منشورات)
+    // 3. يظل الحد منشوراً واحداً يومياً لكل قناة في الأسبوع الثاني
     const w2 = facebookWarmupManager.generateDailyPostsBatch('2026-11-24', 2);
-    assert.equal(w2.policy.postsPerDay, 2);
-    assert.equal(w2.totalPostsScheduled, 4);
+    assert.equal(w2.policy.postsPerDay, 1);
+    assert.equal(w2.totalPostsScheduled, 2);
 
-    // 4. التحقق من سياسة الأسبوع 3 (3 منشورات يومياً لكل قناة نشطة = 6 منشورات)
+    // 4. ويظل الحد نفسه في الأسبوع الثالث
     const w3 = facebookWarmupManager.generateDailyPostsBatch('2026-11-25', 3);
-    assert.equal(w3.policy.postsPerDay, 3);
-    assert.equal(w3.totalPostsScheduled, 6);
+    assert.equal(w3.policy.postsPerDay, 1);
+    assert.equal(w3.totalPostsScheduled, 2);
 
     // 5. التحقق من عدم تكرار نفس النص أو نفس القطاع على القنوات النشطة في نفس الوقت
     const sectorsUsed = w1.posts.map(p => p.sector);
     const uniqueSectors = new Set(sectorsUsed);
     assert.equal(sectorsUsed.length, uniqueSectors.size, 'يجب تدوير القطاعات بين القنوات لمنع التكرار');
 
-    // 6. التحقق من عزل مجموعات الفنادق والتوريدات الـ 84 حصرياً لقناة الزمردة وعزل الماميز لصفحة الماميز
+    // 6. تدوير 15 مجموعة يومياً مع عزل مجموعات التوريدات والماميز بين القناتين
     const hotelsBatch = facebookWarmupManager.generateDailyPostsBatch('2026-11-23', 1, 'hotels');
     const zomorodaHotelPost = hotelsBatch.posts.find(p => p.channelId === '100090392977665');
     const hotelDestinations = zomorodaHotelPost.targetDestinations.filter(d => d.type === 'user_joined_group');
-    assert.equal(hotelDestinations.length, 84, 'يجب أن تسند مجموعات الفنادق والتوريدات الـ 84 حصرياً لصفحة الزمردة فقط');
+    assert.equal(hotelDestinations.length, 15, 'يجب ألا يتجاوز النشر 15 مجموعة توريدات يومياً');
+    const nextHotelsBatch = facebookWarmupManager.generateDailyPostsBatch('2026-11-24', 1, 'hotels');
+    const nextHotelPost = nextHotelsBatch.posts.find(p => p.channelId === '100090392977665');
+    const nextHotelGroupIds = nextHotelPost.targetDestinations
+        .filter(d => d.type === 'user_joined_group')
+        .map(d => d.id);
+    assert.notDeepEqual(hotelDestinations.map(d => d.id), nextHotelGroupIds, 'يجب تدوير مجموعات التوريدات يومياً');
 
     const momsBatch = facebookWarmupManager.generateDailyPostsBatch('2026-11-23', 1, 'moms');
     const momsPost = momsBatch.posts.find(p => p.channelId === '61596440741975');
     const momsDestinations = momsPost.targetDestinations.filter(d => d.type === 'user_joined_group');
-    assert.equal(momsDestinations.length, 28, 'يجب أن تسند مجموعات الماميز والعمل من المنزل لصفحة الماميز');
+    assert.equal(momsDestinations.length, 15, 'يجب ألا يتجاوز النشر 15 مجموعة ماميز يومياً');
 });
 
