@@ -162,7 +162,7 @@ function getStoreAdminHtml(categories) {
                         <div class="catalog-head"><h2>كتالوج المنتجات</h2><button id="newProduct" type="button" class="ghost">إضافة منتج</button></div>
                         <p class="help">عدد القطع بالكرتونة لا يغيّر رصيد المخزون. استخدم «تعديل المخزون» لتسجيل الكمية الفعلية بوحدة بيع المنتج.</p>
                         <div class="toolbar"><input id="productSearch" type="search" placeholder="ابحث باسم المنتج أو التصنيف" aria-label="بحث في المنتجات"><button id="refreshProducts" type="button" class="secondary">تحديث</button></div>
-                        <div class="catalog-filters"><select id="categoryFilter" aria-label="تصفية حسب التصنيف"><option value="all">كل التصنيفات</option>${categoryOptions}</select><select id="stockFilter" aria-label="تصفية حسب المخزون والظهور"><option value="all">كل المنتجات</option><option value="available">متاح للبيع</option><option value="out">بدون رصيد متاح</option><option value="low">مخزون منخفض (1–5)</option><option value="hidden">مخفية عن المتجر</option></select></div>
+                        <div class="catalog-filters"><select id="categoryFilter" aria-label="تصفية حسب التصنيف"><option value="all">كل التصنيفات</option>${categoryOptions}</select><select id="stockFilter" aria-label="تصفية حسب المخزون والظهور"><option value="all">كل المنتجات</option><option value="visible">ظاهر بالكتالوج</option><option value="available">رصيد متاح للبيع</option><option value="out">بدون رصيد متاح</option><option value="low">مخزون منخفض (1–5)</option><option value="hidden">مخفية عن المتجر</option></select></div>
                         <p id="productCount" class="muted" role="status" aria-live="polite"></p>
                         <div id="productList" class="product-list" aria-busy="false"></div>
                     </section>
@@ -370,7 +370,12 @@ function getStoreAdminHtml(categories) {
                 const stock = Number(product.available_stock || 0);
                 return normalize(product.name + ' ' + product.brand + ' ' + (categories[product.category] || '')).includes(query)
                     && (category === 'all' || product.category === category)
-                    && (filter === 'all' || filter === 'available' && product.is_active && stock > 0 || filter === 'out' && stock <= 0 || filter === 'low' && stock > 0 && stock <= 5 || filter === 'hidden' && !product.is_active);
+                    && (filter === 'all'
+                        || filter === 'visible' && product.is_active
+                        || filter === 'available' && product.is_active && stock > 0
+                        || filter === 'out' && stock <= 0
+                        || filter === 'low' && stock > 0 && stock <= 5
+                        || filter === 'hidden' && !product.is_active);
             });
             document.getElementById('productCount').textContent = 'عرض ' + filtered.length + ' من ' + products.length + ' منتج';
             if (!filtered.length) list.append(makeElement('p', 'لا توجد منتجات مطابقة.', 'muted'));
@@ -391,11 +396,11 @@ function getStoreAdminHtml(categories) {
                 const chips = makeElement('div', undefined, 'chips');
                 chips.append(makeElement('span', categories[product.category] || product.category, 'chip'));
                 chips.append(makeElement('span', Number(product.price).toLocaleString('ar-EG') + ' ج.م', 'chip price'));
+                chips.append(makeElement('span', product.is_active ? 'ظاهر بالكتالوج' : 'مخفي عن الكتالوج', 'chip' + (product.is_active ? '' : ' hide')));
                 const stock = Number(product.available_stock || 0);
                 const stockLabel = stock <= 0 ? (product.stock_reserved > 0 ? 'محجوز بالكامل' : 'بدون رصيد متاح') : stock <= 5 ? 'مخزون منخفض: ' + stock : 'متاح للبيع: ' + stock;
                 chips.append(makeElement('span', stockLabel, 'chip ' + (stock <= 0 ? 'out' : stock <= 5 ? 'low' : 'ok')));
                 if (product.carton) chips.append(makeElement('span', 'تعبئة الكرتونة: ' + product.carton, 'chip'));
-                if (!product.is_active) chips.append(makeElement('span', 'مخفي عن المتجر', 'chip hide'));
                 details.append(chips);
                 details.append(makeElement('p', 'الموجود: ' + product.stock_on_hand + ' • المحجوز: ' + product.stock_reserved + ' • وحدة البيع: ' + (product.unit || 'قطعة'), 'stock-detail'));
                 const actions = makeElement('div', undefined, 'actions');

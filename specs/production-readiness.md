@@ -51,7 +51,9 @@ or in the editor to record signed adjustments in selling units, with a required 
 CSRF and a retained idempotency key. The dialog previews on-hand and available amounts;
 the server remains authoritative and rejects deductions below reserved quantities.
 Administrative product responses include on-hand/reserved totals; public responses expose
-only availability. Manual stock adjustments invalidate the local catalog cache immediately;
+only actual availability. The admin catalog labels listing visibility separately from stock:
+active products appear under **ظاهر بالكتالوج**, while **رصيد متاح للبيع** uses the actual
+on-hand minus reserved quantity. Manual stock adjustments invalidate the local catalog cache immediately;
 the existing CDN cache can still lag by up to ten seconds. Filters distinguish positive low
 stock from zero availability. Migration 16 repairs two known damaged seed strings only
 when they still match the damaged text; it changes no inventory or prices. Apply migrations

@@ -22,6 +22,10 @@ test('catalog separates carton packing from sellable inventory and offers an inv
     const html = require('../views/storeAdmin').getStoreAdminHtml({ cleaning: { name: 'Cleaning', icon: '' } });
     assert.ok(html.includes('id="stockDialog"'), 'catalog must provide a direct stock action, not only carton packing');
     assert.ok(html.includes('عدد القطع بالكرتونة لا يغيّر رصيد المخزون'));
+    assert.ok(html.includes('<option value="visible">ظاهر بالكتالوج</option>'));
+    assert.ok(html.includes('<option value="available">رصيد متاح للبيع</option>'));
+    assert.ok(html.includes("filter === 'visible' && product.is_active"));
+    assert.ok(html.includes("product.is_active ? 'ظاهر بالكتالوج' : 'مخفي عن الكتالوج'"));
 });
 
 test('catalog text repair corrects known damaged seeds and preserves staff-edited names', async t => {
