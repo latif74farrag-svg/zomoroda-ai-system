@@ -34,6 +34,7 @@
     "instagram:agent": "node --env-file-if-exists=.env scripts/agents/instagram_agent.js",
     "telegram:agent": "node --env-file-if-exists=.env scripts/agents/telegram_agent.js",
     "linkedin:agent": "node --env-file-if-exists=.env scripts/agents/linkedin_agent.js",
+    "export:research-importers": "node --env-file-if-exists=.env scripts/research_wet_wipes_importers.js",
     "tiktok:agent": "node --env-file-if-exists=.env scripts/agents/tiktok_agent.js"
   },
   "engines": {

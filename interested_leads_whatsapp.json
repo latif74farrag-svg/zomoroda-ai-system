@@ -141,5 +141,18 @@
     "firstInterestedAt": "2026-11-22T13:25:37.382Z",
     "lastInterestedAt": "2026-11-22T13:29:37.503Z",
     "status": "مهتم"
+  },
+  {
+    "chatId": "104724372140169@lid",
+    "phone": "104724372140169",
+    "name": "mar76192",
+    "sector": "الفنادق والتوريدات",
+    "categoryLabel": "الفنادق والتوريدات",
+    "lastReply": "كتالوج",
+    "replyType": "catalog_interest",
+    "lastSentDate": "",
+    "firstInterestedAt": "2026-12-09T13:37:01.952Z",
+    "lastInterestedAt": "2026-12-09T13:37:01.952Z",
+    "status": "مهتم"
   }
 ]
