@@ -222,3 +222,64 @@ test('export-agent sorts wet wipes importers from closest to Egypt to farthest a
     if (fs.existsSync(outPath)) fs.unlinkSync(outPath);
   }
 });
+
+test('easyorders integration normalizes orders for easy-orders channel and audits catalog health', async () => {
+  const os = require('os');
+  const easyorders = require('../lib/integrations/easyorders');
+  const easyordersRunner = require('../scripts/agents/easyorders_agent');
+  const channelAdapter = require('../lib/integrations/channel-adapter');
+
+  const normalized = easyorders.normalizeOrder({
+    id: 'eo-1001',
+    full_name: 'عميل تجربة',
+    phone: '+20 101 234 5678',
+    government: 'القاهرة',
+    address: 'مدينة نصر، شارع عباس العقاد',
+    payment_method: 'cod',
+    created_at: '2026-12-14T10:00:00Z',
+    total_cost: 152,
+    cart_items: [{ quantity: 4, price: 38, product: { sku: '6225000249950', price: 38 } }],
+  });
+
+  const validated = channelAdapter.validateOrder('easy-orders', normalized);
+  assert.equal(validated.channel, 'easy-orders');
+  assert.equal(validated.customer.phone, '01012345678');
+  assert.equal(validated.lines[0].external_sku, '6225000249950');
+  assert.equal(validated.lines[0].unit_minor, 3800);
+
+  const audit = easyorders.auditCatalogHealth(
+    [
+      { id: 'p1', name: 'عرض 2 قطعة رونزا', sku: '6223014540094', price: 70.3, sale_price: 0, thumb: 'https://files.easy-orders.net/1780410297671167757.jpg', track_stock: false },
+      { id: 'p2', name: 'رونزا 120', sku: '6225000249967', price: 38, sale_price: 0, thumb: 'https://files.easy-orders.net/real.jpg', track_stock: true },
+    ],
+    [
+      { id: '164a8308-12e2-45d2-b28f-8400181cee54', name: 'رونزا', slug: 'rwnza-774826', show_in_header: false },
+      { id: '0f7ac09f-bdf7-48c3-8a93-b84c056db019', name: 'ساعات', slug: 'watches', show_in_header: true },
+    ]
+  );
+
+  assert.equal(audit.totalProducts, 2);
+  assert.equal(audit.placeholderThumbCount, 1);
+  assert.equal(audit.missingSalePriceOfferCount, 1);
+  assert.equal(audit.hiddenCoreCategories.length, 1);
+  assert.equal(audit.demoHeaderCategories.length, 1);
+
+  const statePath = path.join(os.tmpdir(), `zomoroda-eo-state-${Date.now()}.json`);
+  try {
+    const fakeFetcher = async (url) => {
+      if (url.includes('/products')) return new Response(JSON.stringify([{ id: 'p1', name: 'عرض 1', price: 50, thumb: 'https://files.easy-orders.net/1780410297671167757.jpg' }]), { status: 200 });
+      if (url.includes('/categories')) return new Response(JSON.stringify([]), { status: 200 });
+      if (url.includes('/orders')) return new Response(JSON.stringify([{ id: 'eo-2002', full_name: 'أحمد علي', phone: '01001122334', government: 'الجيزة', address: 'الدقي شارع التحرير', payment_method: 'cod', total_cost: 100, cart_items: [{ quantity: 2, price: 50, product: { sku: 'SKU1' } }] }]), { status: 200 });
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    };
+    const res = await easyordersRunner.runCycle({ dryRun: false, fetcher: fakeFetcher, statePath, apiKey: 'test-key' });
+    assert.equal(res.ordersCount, 1);
+    assert.equal(res.newOrders.length, 1);
+    assert.equal(res.newOrders[0].validated.customer.phone, '01001122334');
+
+    const res2 = await easyordersRunner.runCycle({ dryRun: false, fetcher: fakeFetcher, statePath, apiKey: 'test-key' });
+    assert.equal(res2.newOrders.length, 0);
+  } finally {
+    if (fs.existsSync(statePath)) fs.unlinkSync(statePath);
+  }
+});
