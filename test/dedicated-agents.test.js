@@ -267,7 +267,7 @@ test('easyorders integration normalizes orders for easy-orders channel and audit
   const statePath = path.join(os.tmpdir(), `zomoroda-eo-state-${Date.now()}.json`);
   try {
     const fakeFetcher = async (url) => {
-      if (url.includes('/products')) return new Response(JSON.stringify([{ id: 'p1', name: 'عرض 1', price: 50, thumb: 'https://files.easy-orders.net/1780410297671167757.jpg' }]), { status: 200 });
+      if (url.includes('/products')) return new Response(JSON.stringify([{ id: 'p1', name: 'عرض 1', price: 50, sale_price: 0, thumb: 'https://files.easy-orders.net/1780410297671167757.jpg' }]), { status: 200 });
       if (url.includes('/categories')) return new Response(JSON.stringify([]), { status: 200 });
       if (url.includes('/orders')) return new Response(JSON.stringify([{ id: 'eo-2002', full_name: 'أحمد علي', phone: '01001122334', government: 'الجيزة', address: 'الدقي شارع التحرير', payment_method: 'cod', total_cost: 100, cart_items: [{ quantity: 2, price: 50, product: { sku: 'SKU1' } }] }]), { status: 200 });
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
@@ -282,4 +282,34 @@ test('easyorders integration normalizes orders for easy-orders channel and audit
   } finally {
     if (fs.existsSync(statePath)) fs.unlinkSync(statePath);
   }
+});
+
+test('easyorders maps Hypermarket catalog prices, 10% offer discounts, and local product images accurately', async () => {
+  const easyorders = require('../lib/integrations/easyorders');
+
+  assert.equal(easyorders.resolveImageFileForProduct('رونزا بيور اطفال غطاء عدد 54 - 28 بالكرتونة', '6223014540711'), 'ronza-newborn-54.jpg');
+  assert.equal(easyorders.resolveImageFileForProduct('يونو منظف أطباق - ليمون أخضر - 650 غرام', '6223014540858'), 'nov-home-dish-650.jpg');
+  assert.equal(easyorders.resolveImageFileForProduct('عرض (1 قطعه 120 +1 قطعه 72 ) يونو منديل', '6223014540162'), 'nov-off-noi-120-72.jpg');
+
+  const offerPrices = easyorders.computeHypermarketRetailPrices({ name: 'عرض 2 قطعة رونزا 120 منديل', consumerPrice: 117.99 });
+  assert.equal(offerPrices.price, 117.99);
+  assert.equal(offerPrices.salePrice, 106.19);
+
+  const regularPrices = easyorders.computeHypermarketRetailPrices({ name: 'رونزا اطفال ولد غطاء عدد 120', consumerPrice: 65.55 });
+  assert.equal(regularPrices.price, 65.55);
+  assert.equal(regularPrices.salePrice, null);
+
+  const plan = await easyorders.syncHypermarketCatalogToEasyOrders({
+    dryRun: true,
+    apiKey: 'test-key',
+    fetcher: async () => new Response(JSON.stringify([
+      { id: '1', name: 'رونزا اطفال ولد غطاء عدد 120 - 12 بالكرتونة', price: 38, thumb: 'https://files.easy-orders.net/1780410297671167757.jpg' },
+    ]), { status: 200 }),
+  });
+
+  assert.equal(plan.dryRun, true);
+  assert.equal(plan.toUpdateCount, 1);
+  assert.ok(plan.toCreateCount >= 40);
+  assert.equal(plan.sampleUpdate.payload.price, 65.55);
+  assert.ok(plan.sampleUpdate.payload.thumb.endsWith('/ronza-120-boy.jpg'));
 });

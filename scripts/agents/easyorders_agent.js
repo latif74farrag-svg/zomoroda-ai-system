@@ -137,7 +137,14 @@ async function main() {
   loadEnvSafe();
   const dryRun = process.argv.includes('--dry-run');
   const once = process.argv.includes('--once');
+  const syncCatalog = process.argv.includes('--sync-catalog');
   console.log('🛍️ بدء تشغيل وكيل EasyOrders المستقل (zomoroda-easyorder)...');
+
+  if (syncCatalog) {
+    const syncRes = await easyorders.syncHypermarketCatalogToEasyOrders({ dryRun });
+    console.log('✅ [EasyOrders Sync]', JSON.stringify(syncRes));
+    return;
+  }
 
   if (dryRun || once) {
     await runCycle({ dryRun });
