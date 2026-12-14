@@ -11,6 +11,8 @@ const aggregator = require('../lib/agentic/order-aggregator');
 const registry = require('../lib/agentic/registry');
 const shopify = require('../lib/integrations/shopify');
 const files = require('../lib/integrations/file-channel');
+const easyOrders = require('../lib/integrations/easy-orders');
+const { validateOrder } = require('../lib/integrations/channel-adapter');
 
 const NOW = Date.parse('2026-11-01T10:00:00Z'); // Sunday, 12:00 in Cairo
 const drain = async (db, offset = 0) => { while (await runOnce(db, job => coordinate(db, job), Date.now() + offset)) { /* run every eligible job */ } };
@@ -192,4 +194,70 @@ test('shopify adapter normalizes orders from an injected fetch and stays off wit
     assert.deepEqual(valid.lines, [{ external_sku: 'SKU-9', qty: 3, unit_minor: 1250 }]);
     assert.equal(valid.payment, 'cod');
     await assert.rejects(shopify.fetchOrders({ ...env, SHOPIFY_STORE_DOMAIN: 'evil.example.com' }, 0), { status: 503 });
+});
+
+test('easy-orders adapter parses Arabic/English CSV and JSON exports into validated orders', async t => {
+    // Arabic dashboard CSV (one row per line, COD in Arabic).
+    const csv = 'رقم الطلب,اسم العميل,الهاتف,العنوان,طريقة الدفع,كود المنتج,الكمية,السعر\n' +
+        'EO-101,منى علي,01012345678,"شارع النيل 12، القاهرة",الدفع عند الاستلام,RONZA-80,2,35\n' +
+        'EO-101,منى علي,01012345678,"شارع النيل 12، القاهرة",الدفع عند الاستلام,YONO-80,1,30\n';
+    const rows = easyOrders.parseCsvEasy(csv);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].external_id, 'EO-101');
+    assert.equal(rows[0].payment, 'cod');
+    assert.equal(rows[0].lines.length, 2);
+    const valid = validateOrder('easy-orders', rows[0]);
+    assert.equal(valid.customer.phone, '01012345678');
+    assert.deepEqual(valid.lines, [
+        { external_sku: 'RONZA-80', qty: 2, unit_minor: 3500 },
+        { external_sku: 'YONO-80', qty: 1, unit_minor: 3000 }
+    ]);
+    // JSON export with nested customer/shipping shapes.
+    const json = JSON.stringify({ orders: [{ id: 'EO-102', customer: { name: 'Omar Samy', phone: '+201112345678', address: '3 Tahrir Sq, Cairo' }, payment_method: 'cod', items: [{ sku: 'SKU-9', quantity: 3, price: '12.50' }] }] });
+    const [jsonOrder] = easyOrders.parseExport(json, 'json');
+    const jsonValid = validateOrder('easy-orders', jsonOrder);
+    assert.equal(jsonValid.customer.phone, '01112345678');
+    assert.equal(jsonValid.payment, 'cod');
+    assert.deepEqual(jsonValid.lines, [{ external_sku: 'SKU-9', qty: 3, unit_minor: 1250 }]);
+    // Missing Arabic headers must fail loudly with the missing fields named.
+    assert.throws(() => easyOrders.parseCsvEasy('رقم الطلب,الاسم\n1,x\n'), /Easy Orders/);
+});
+
+test('easy-orders live adapter stays off without config and fetches through an injected client', async () => {
+    assert.equal(easyOrders.configured({}), false);
+    await assert.rejects(easyOrders.fetchOrders({}, 0), { status: 503 });
+    const env = { EASY_ORDERS_API_URL: 'https://api.example.com', EASY_ORDERS_API_TOKEN: 'secret-token' };
+    let requested;
+    const fetcher = async (url, init) => {
+        requested = { url, init };
+        return { ok: true, json: async () => ({ orders: [{ id: 55, customer_name: 'Nadia', customer_phone: '01099998888', customer_address: '9 Palm Road, Giza', payment: 'cod', lines: [{ sku: 'SKU-7', qty: 1, unit_price: '20' }] }] }) };
+    };
+    const [order] = await easyOrders.fetchOrders(env, NOW, fetcher);
+    assert.match(requested.url, /^https:\/\/api\.example\.com\/orders\?limit=100/);
+    assert.equal(requested.init.headers.Authorization, 'Bearer secret-token');
+    assert.equal(validateOrder('easy-orders', order).customer.phone, '01099998888');
+    await assert.rejects(easyOrders.fetchOrders({ ...env, EASY_ORDERS_API_URL: 'http://insecure.example.com' }, 0), { status: 503 });
+});
+
+test('easy-orders file intake flows through the aggregator with SKU mapping and Guardian approval', async t => {
+    const db = await fixture(); t.after(() => db.close());
+    await unpause(db);
+    const rows = easyOrders.parseCsvEasy('external_id,customer_name,customer_phone,customer_address,payment,sku,qty,unit_price\nEO-201,Hana,+201012345678,"9 Palm Road, Cairo",cod,SKU-1,1,10.15\n');
+    const first = await aggregator.ingest(db, 'easy-orders', rows, 'staff-id');
+    assert.deepEqual([first.received, first.duplicates, first.rejected.length], [1, 0, 0]);
+    await drain(db);
+    let channel = (await db.execute('SELECT * FROM channel_orders')).rows[0];
+    assert.equal(channel.status, 'needs_mapping');
+    await aggregator.mapSku(db, { channel: 'easy-orders', externalSku: 'SKU-1', productId: 'p1', variant: 'rose' }, 'staff-id');
+    await drain(db, 1000);
+    channel = (await db.execute('SELECT * FROM channel_orders')).rows[0];
+    assert.equal(channel.status, 'proposed');
+    const task = (await db.execute("SELECT * FROM agent_tasks WHERE agent = 'aggregator'")).rows[0];
+    await reviewTask(db, task.id, 'approved', 'staff-id');
+    await drain(db, 5000);
+    const order = (await db.execute('SELECT * FROM store_orders')).rows[0];
+    assert.equal(order.status, 'pending');
+    assert.equal(order.customer_phone, '01012345678');
+    channel = (await db.execute('SELECT * FROM channel_orders')).rows[0];
+    assert.deepEqual([channel.status, channel.order_number], ['imported', order.order_number]);
 });
