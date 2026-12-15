@@ -866,5 +866,671 @@
     "sector": "restaurants",
     "subCategory": "مطاعم وكافيهات",
     "targetFocus": "مناديل سنجل معطرة مطبوعة باللوجو ورول مطبخ ومعطرات صالات"
+  },
+  {
+    "id": "465837773527929",
+    "name": "شغل من البيت",
+    "url": "https://www.facebook.com/groups/465837773527929",
+    "category": "moms",
+    "sector": "moms",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1257098563220241",
+    "name": "شغل من البيت بدون اى رسوم",
+    "url": "https://www.facebook.com/groups/1257098563220241",
+    "category": "moms",
+    "sector": "moms",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "318440910106177",
+    "name": "العناية براحه الطفل = حفاظات كان بيبي",
+    "url": "https://www.facebook.com/groups/318440910106177",
+    "category": "moms",
+    "sector": "moms",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1287211804716530",
+    "name": "اونج بيبي-Onge baby",
+    "url": "https://www.facebook.com/groups/1287211804716530",
+    "category": "moms",
+    "sector": "moms",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "118264119028446",
+    "name": "مواد غذائية جملة وتوريدات",
+    "url": "https://www.facebook.com/groups/118264119028446",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "586254448668085",
+    "name": "عالم المنظفات",
+    "url": "https://www.facebook.com/groups/586254448668085",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "907283352701888",
+    "name": "عالم المناديل",
+    "url": "https://www.facebook.com/groups/907283352701888",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1625199981171044",
+    "name": "اكبر جروب مناديل توردات",
+    "url": "https://www.facebook.com/groups/1625199981171044",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "454845621543249",
+    "name": "توريدات",
+    "url": "https://www.facebook.com/groups/454845621543249",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "952537303269438",
+    "name": "ملتقي توريدات ومشتريات مصر",
+    "url": "https://www.facebook.com/groups/952537303269438",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "976589143324610",
+    "name": "توريدات عمومية",
+    "url": "https://www.facebook.com/groups/976589143324610",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1722079848169454",
+    "name": "محل حلمى لتجهيزات الكوافير ومستحضرات التجميل",
+    "url": "https://www.facebook.com/groups/1722079848169454",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "289421765854545",
+    "name": "شركه الطيب لتجاره المنظفات ورقيات",
+    "url": "https://www.facebook.com/groups/289421765854545",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1906165346904173",
+    "name": "هايبرالاقصي ميت عساس",
+    "url": "https://www.facebook.com/groups/1906165346904173",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "561199960692070",
+    "name": "فنادق العين السخنه",
+    "url": "https://www.facebook.com/groups/561199960692070",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "293813872627293",
+    "name": "عروض فنادق العين السخنة",
+    "url": "https://www.facebook.com/groups/293813872627293",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "294980298932424",
+    "name": "علشان ماتدوخش في فنادق العين السخنه",
+    "url": "https://www.facebook.com/groups/294980298932424",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "3341320702781133",
+    "name": "وظائف شيفات مطاعم و فنادق مصر",
+    "url": "https://www.facebook.com/groups/3341320702781133",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "485115379525357",
+    "name": "مناديل ورقية جملة للمستشفيات ومطاعم وفنادق وكافيهات وغير ذلك ....",
+    "url": "https://www.facebook.com/groups/485115379525357",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "503457208094527",
+    "name": "اصحاب مصانع وفنيين مكينات المناديل الورقيه",
+    "url": "https://www.facebook.com/groups/503457208094527",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1513601836204585",
+    "name": "عالم المناديل",
+    "url": "https://www.facebook.com/groups/1513601836204585",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "3149324698692810",
+    "name": "مناديل مصر (Egypt tissues)",
+    "url": "https://www.facebook.com/groups/3149324698692810",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "312578656514883",
+    "name": "الرومي للمنظفات ومستحضرات التجميل",
+    "url": "https://www.facebook.com/groups/312578656514883",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "7450064905033414",
+    "name": "لوچينا للمنظفات ومستحضرات التجميل",
+    "url": "https://www.facebook.com/groups/7450064905033414",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1209791696453964",
+    "name": "مدير المشتريات & مدير المبيعات Purchasing Manager & Sales Manager",
+    "url": "https://www.facebook.com/groups/1209791696453964",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1136268596748249",
+    "name": "الشركه المصريه للتوريدات",
+    "url": "https://www.facebook.com/groups/1136268596748249",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "452506492563902",
+    "name": "الدولية للتوريدات",
+    "url": "https://www.facebook.com/groups/452506492563902",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "789057685134535",
+    "name": "سوق المجمدات ( المصرى للتوريدات العموميه)",
+    "url": "https://www.facebook.com/groups/789057685134535",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "198341635816324",
+    "name": "شركات التوريدات ا",
+    "url": "https://www.facebook.com/groups/198341635816324",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "2179214028960820",
+    "name": "توكيلات وتوريدات عامه",
+    "url": "https://www.facebook.com/groups/2179214028960820",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "234551228064999",
+    "name": "مشتريات و توريدات🏆",
+    "url": "https://www.facebook.com/groups/234551228064999",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "337158817035107",
+    "name": "بوابة توريدات مصر",
+    "url": "https://www.facebook.com/groups/337158817035107",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "499446187827317",
+    "name": "مناديل ورقية توريدات و جملة",
+    "url": "https://www.facebook.com/groups/499446187827317",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1567409620177567",
+    "name": "خدمة توريدات عمومية (من القاهره لجميع محافظات مصر)",
+    "url": "https://www.facebook.com/groups/1567409620177567",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "122408646468418",
+    "name": "استعمال فنادق وسفارات",
+    "url": "https://www.facebook.com/groups/122408646468418",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "2364447610240656",
+    "name": "استعمال فنادق",
+    "url": "https://www.facebook.com/groups/2364447610240656",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1623310024414476",
+    "name": "جميع معدات (مستلزمات) الفنادق والمطاعم",
+    "url": "https://www.facebook.com/groups/1623310024414476",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "564543714235978",
+    "name": "أصحاب مطاعم البروست في مصر وجميع أنحاء العالم تحت رعاية شركة الهضبه ستيل",
+    "url": "https://www.facebook.com/groups/564543714235978",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1951932468279577",
+    "name": "اعلانات أصحاب المطاعم والكافيهات",
+    "url": "https://www.facebook.com/groups/1951932468279577",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1219860945053668",
+    "name": "بيع وشراء مستلزمات المطاعم والكافيهات",
+    "url": "https://www.facebook.com/groups/1219860945053668",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1720486198066222",
+    "name": "مطاعم مصر Restaurants in Egypt",
+    "url": "https://www.facebook.com/groups/1720486198066222",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "2011043419158746",
+    "name": "معدات وتجهيزات مطاعم وفنادق استيراد",
+    "url": "https://www.facebook.com/groups/2011043419158746",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1378163172529542",
+    "name": "اصحاب مطاعم البروستد",
+    "url": "https://www.facebook.com/groups/1378163172529542",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1195067557750395",
+    "name": "موردين خامات كافيهات ومطاعم",
+    "url": "https://www.facebook.com/groups/1195067557750395",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "482740313637917",
+    "name": "موردين فراخ ل المطاعم والفنادق والشركات في جمهورية مصر العربية",
+    "url": "https://www.facebook.com/groups/482740313637917",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "707507534000027",
+    "name": "بن علي للمنظفات",
+    "url": "https://www.facebook.com/groups/707507534000027",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "348823610423708",
+    "name": "اصحاب الكافيهات والمطاعم",
+    "url": "https://www.facebook.com/groups/348823610423708",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "504119724229609",
+    "name": "كافيهات وقهاوي لايجار",
+    "url": "https://www.facebook.com/groups/504119724229609",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "501462780891778",
+    "name": "معدات ومستلزمات الكافى شوب والمطاعم",
+    "url": "https://www.facebook.com/groups/501462780891778",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "173909030228564",
+    "name": "وظائف مديرين المطاعم والكافيهات",
+    "url": "https://www.facebook.com/groups/173909030228564",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1029825084101940",
+    "name": "اصحاب كافيهات ومطاعم مصر",
+    "url": "https://www.facebook.com/groups/1029825084101940",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "3735640443153619",
+    "name": "موردين",
+    "url": "https://www.facebook.com/groups/3735640443153619",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "533607833682714",
+    "name": "أكاديمية المشتريات -Purchasing Academy",
+    "url": "https://www.facebook.com/groups/533607833682714",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "635640560428020",
+    "name": "عالم التوريدات",
+    "url": "https://www.facebook.com/groups/635640560428020",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "638906930568134",
+    "name": "منظفات🌹غاوي رغاوي🌹احنا ملوك التوفير",
+    "url": "https://www.facebook.com/groups/638906930568134",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "670257387535961",
+    "name": "المركز التجاري للمنظفات",
+    "url": "https://www.facebook.com/groups/670257387535961",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "270969969987697",
+    "name": "اكبر جروب متخصص في مجال صناعه المناديل الورقيه",
+    "url": "https://www.facebook.com/groups/270969969987697",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "378437203981296",
+    "name": "النور للمنظفات الجمله",
+    "url": "https://www.facebook.com/groups/378437203981296",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "452563439513382",
+    "name": "Four Hands- للمنظفات و المعقمات",
+    "url": "https://www.facebook.com/groups/452563439513382",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "141092608178109",
+    "name": "بيت الأسرة للمنظفات والورقيات🥰🥰",
+    "url": "https://www.facebook.com/groups/141092608178109",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1747024868644626",
+    "name": "منظفات بسعر الجمله وأدوات التجميل",
+    "url": "https://www.facebook.com/groups/1747024868644626",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "490191905484058",
+    "name": "بيت المنظفات",
+    "url": "https://www.facebook.com/groups/490191905484058",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "134755245131978",
+    "name": "اصحاب السوبر ماركت وتجار الجمله في محافظه قنا",
+    "url": "https://www.facebook.com/groups/134755245131978",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1700141800225755",
+    "name": "رابطة محلات المنظفات",
+    "url": "https://www.facebook.com/groups/1700141800225755",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "2237075629650278",
+    "name": "صفقاات منتجات ورقية ومنظفات الحوامدية",
+    "url": "https://www.facebook.com/groups/2237075629650278",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1234817309882357",
+    "name": "تجمع محلات السوبر ماركت",
+    "url": "https://www.facebook.com/groups/1234817309882357",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "402050910444593",
+    "name": "سوق المنظفات ومستحضرات التجميل والمواد الغذائيه",
+    "url": "https://www.facebook.com/groups/402050910444593",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1831923076842699",
+    "name": "سوق المنظفات اون لاين",
+    "url": "https://www.facebook.com/groups/1831923076842699",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "630381787782195",
+    "name": "هوك للمنظفات الصناعيه",
+    "url": "https://www.facebook.com/groups/630381787782195",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "2878176412234575",
+    "name": "منظفات داب الرائعة ببورسعيد",
+    "url": "https://www.facebook.com/groups/2878176412234575",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1020886341587740",
+    "name": "أكاديمية مجموعة ( AM ) لتعليم كيمياء المنظفات الصناعية و مستحضرات التجميل",
+    "url": "https://www.facebook.com/groups/1020886341587740",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "179144232643939",
+    "name": "تجمع تجار الحفاضات والمنظفات على مستوى الشرق الاوسط",
+    "url": "https://www.facebook.com/groups/179144232643939",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1872434502818919",
+    "name": "اونلاين بورسعيد للمنظفات",
+    "url": "https://www.facebook.com/groups/1872434502818919",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
+  },
+  {
+    "id": "1865789090129714",
+    "name": "منظفات الاسكندريه",
+    "url": "https://www.facebook.com/groups/1865789090129714",
+    "category": "supplies",
+    "sector": "wholesale",
+    "source": "extracted:facebook_groups_joins",
+    "discoveredAt": "2026-12-15T22:23:32.544Z"
   }
 ]

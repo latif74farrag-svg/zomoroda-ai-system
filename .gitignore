@@ -46,6 +46,8 @@ Thumbs.db
 # Sensitive Facebook Session Cookies
 *cookies.json
 assets/*cookies.json
+config/facebook_groups_extracted.json
+config/facebook_groups_classified.json
 
 # Facebook Secrets & Token Scripts
 assets/get_fb_page_token.py
