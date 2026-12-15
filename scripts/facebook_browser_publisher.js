@@ -383,6 +383,25 @@ class FacebookBrowserPublisher {
     }
 
     /**
+     * التبديل إلى هوية صفحة داخل نفس جلسة الحساب الشخصي قبل النشر:
+     * صفحة الماميز (61596440741975) تُدار من حساب LATIF ABDO الشخصي، وجروباتها
+     * تظهر فقط تحت هوية الصفحة. فتح profile.php?id=<pageId> يجعل زيارات النشر
+     * التالية تتم بهوية الصفحة (تحققنا من الآلية في الاستخراج بتاريخ 2026-12-16).
+     * @param {string} pageId - معرّف الصفحة المطلوب التبديل إليها
+     * @returns {Promise<boolean>} true عند نجاح التبديل وبقاء الجلسة مسجلة دخول
+     */
+    async switchToPageIdentity(pageId) {
+        if (!pageId) return false;
+        console.log(`🔀 التبديل إلى هوية الصفحة ${pageId} قبل النشر...`);
+        await this.page.goto(`https://www.facebook.com/profile.php?id=${pageId}`, { waitUntil: 'networkidle2', timeout: 45000 }).catch(() => { });
+        await sleep(3000);
+        const cookies = await this.page.cookies();
+        const hasCUser = cookies.some(c => c.name === 'c_user');
+        console.log(`🔀 الرابط الحالي بعد التبديل: ${this.page.url()} | الجلسة مسجلة دخول: ${hasCUser ? 'نعم' : 'لا'}`);
+        return hasCUser;
+    }
+
+    /**
      * فحص هل الحساب مسجل دخول حالياً في فيسبوك
      */
     async checkLoginStatus(skipGoto = false) {
@@ -699,7 +718,8 @@ const platform = args.includes('--whatsapp') ? 'whatsapp' : 'facebook';
 
         if (fs.existsSync(SCHEDULE_FILE)) {
             const schedule = JSON.parse(fs.readFileSync(SCHEDULE_FILE, 'utf8'));
-            const today = new Date().toISOString().slice(0, 10);
+            // تاريخ القاهرة (لا UTC) حتى تتطابق منشورات اليوم مع ما ولّده مدير الإحماء وسكربت الحملة المزدوجة
+            const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
             let todayPosts = schedule.filter(p => p.date === today);
 
             // إمكانية تصفية القناة المطلوبة (--channel moms أو --channel zomoroda)
@@ -711,6 +731,18 @@ const platform = args.includes('--whatsapp') ? 'whatsapp' : 'facebook';
                 } else if (chArg.includes('zom')) {
                     todayPosts = todayPosts.filter(p => p.channelId === '100090392977665');
                 }
+            }
+
+            // التبديل لهوية الصفحة قبل أي نشر: جلسات الصفحات تُدار من الحساب الشخصي،
+            // فيجب أن تتم زيارات النشر تحت هوية الصفحة (ماميز: 61596440741975 افتراضيًا عند غياب TARGET_MODE).
+            const pageIdentityId = process.env.PAGE_ID
+                || (process.env.TARGET_MODE === 'supply' ? '100090392977665' : '61596440741975');
+            const identityOk = await publisher.switchToPageIdentity(pageIdentityId);
+            if (!identityOk) {
+                console.log(`⚠️ تعذّر التبديل لهوية الصفحة ${pageIdentityId} (الجلسة غير مسجلة دخول) — إيقاف النشر لهذه الجلسة.`);
+                await publisher.closeBrowser();
+                process.exitCode = 1;
+                return;
             }
 
             console.log(`📋 إجمالي المنشورات المجدولة لليوم (${today}): ${todayPosts.length} منشور`);
@@ -729,15 +761,15 @@ const platform = args.includes('--whatsapp') ? 'whatsapp' : 'facebook';
                 const batchTarget = pendingGroups.slice(0, remainingLimit);
                 if (batchTarget.length === 0) continue;
 
-                console.log(`🚀 جاري بدء النشر الآلي على ${batchTarget.length} مجموعة مع تدوير ${channelCopies.length} صيغ مختلفة...`);
                 let channelCopies;
-  if (process.env.TARGET_MODE === 'supply') {
-    channelCopies = B2B_ROTATING_COPIES;
-  } else if (process.env.TARGET_MODE === 'moms') {
-    channelCopies = MOMS_ROTATING_COPIES;
-  } else {
-    channelCopies = getRotatingCopiesForChannel(post.channelId);
-  }
+                if (process.env.TARGET_MODE === 'supply') {
+                    channelCopies = B2B_ROTATING_COPIES;
+                } else if (process.env.TARGET_MODE === 'moms') {
+                    channelCopies = MOMS_ROTATING_COPIES;
+                } else {
+                    channelCopies = getRotatingCopiesForChannel(post.channelId);
+                }
+                console.log(`🚀 جاري بدء النشر الآلي على ${batchTarget.length} مجموعة مع تدوير ${channelCopies.length} صيغ مختلفة...`);
 
                 for (let i = 0; i < batchTarget.length; i++) {
                     const group = batchTarget[i];
