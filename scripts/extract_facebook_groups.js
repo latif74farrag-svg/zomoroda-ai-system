@@ -11,6 +11,8 @@
  *   node scripts/extract_facebook_groups.js --moms      (جلسة الماميز فقط)
  *   node scripts/extract_facebook_groups.js --supply    (جلسة التوريدات فقط)
  *   node scripts/extract_facebook_groups.js --visible   (متصفح مرئي للمراقبة)
+ *   node scripts/extract_facebook_groups.js --moms --login  (تسجيل دخول يدوي مرئي لحساب الماميز وحفظ الجلسة)
+ *   node scripts/extract_facebook_groups.js --moms --page-id 61596440741975  (التبديل لهوية صفحة ثم الاستخراج من تحتها)
  *   node scripts/extract_facebook_groups.js --merge     (يدمج في config/user_facebook_groups.json بدون تكرار)
  */
 
@@ -62,7 +64,10 @@ async function scrapeVisibleGroups(page) {
             const id = m[1];
             if (seen.has(id)) continue;
 
-            let name = (a.innerText || a.textContent || '').trim().replace(/\s+/g, ' ');
+            let name = (a.innerText || a.textContent || '')
+                .replace(/آخر نشاط.*$/u, '')
+                .replace(/^غير مقروءة\s*/u, '')
+                .trim().replace(/\s+/g, ' ');
             if (!name || name.length < 2) name = (a.getAttribute('aria-label') || '').trim();
             if (!name || name.length < 2) continue;
 
@@ -102,8 +107,21 @@ async function isLoggedIn(page) {
     return cookies.some((c) => c.name === 'c_user');
 }
 
+/**
+ * التبديل إلى هوية صفحة داخل نفس جلسة الحساب الشخصي:
+ * فتح profile.php?id=<pageId> يجعل طلب groups/joins التالي يُعرض تحت هوية الصفحة،
+ * فيظهر انضمامات الصفحة (مثل جروبات الماميز) بدل انضمامات الملف الشخصي.
+ * تحققنَا تجريبيًا في 2026-12-16 أن هذه الآلية تعمل على الجلسة الحية.
+ */
+async function switchToPageIdentity(page, pageId) {
+    console.log(`🔀 [${pageId}] التبديل إلى هوية الصفحة عبر profile.php?id=${pageId}...`);
+    await page.goto(`https://www.facebook.com/profile.php?id=${pageId}`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+    await sleep(5000);
+    console.log(`🔀 [${pageId}] الرابط الحالي: ${page.url()}`);
+}
+
 /** تجربة جلسات الفئة من الأحدث للأقدم حتى واحدة مسجّلة دخول */
-async function extractFromSession(audience, headless) {
+async function extractFromSession(audience, headless, pageId = null) {
     const prefix = audience.key === 'moms' ? 'moms_session' : 'supply_session';
     let candidates = [];
     try {
@@ -115,6 +133,10 @@ async function extractFromSession(audience, headless) {
             .map((c) => c.full);
     } catch (_) { }
     if (!candidates.length) candidates = [audience.sessionDir];
+    // الجلسة الأساسية (moms_session / supply_session) التي تُحفظ فيها تسجيلات الدخول
+    // الجديدة تُجرَّب أولًا دائمًا — قبل أي مجلدات قديمة مرقّمة مهما كان تاريخها.
+    const primaryDir = path.join(ROOT, audience.key === 'moms' ? 'moms_session' : 'supply_session');
+    candidates = [primaryDir, ...candidates.filter((dir) => dir !== primaryDir)];
 
     for (const dir of candidates) {
         console.log(`\n🤖 [${audience.label}] تجربة الجلسة: ${dir}`);
@@ -128,6 +150,16 @@ async function extractFromSession(audience, headless) {
                 continue;
             }
             console.log(`✅ [${audience.label}] الجلسة مسجّلة دخول. الرابط الحالي: ${page.url()}`);
+            if (pageId) {
+                await switchToPageIdentity(page, pageId);
+                await page.goto('https://www.facebook.com/groups/joins', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+                await sleep(5000);
+                if (!await isLoggedIn(page)) {
+                    console.log(`⚠️ [${audience.label}] فقدت الجلسة بعد التبديل للصفحة — التالي.`);
+                    await browser.close().catch(() => {});
+                    continue;
+                }
+            }
 
         const collected = new Map();
         let stallRounds = 0;
@@ -198,6 +230,39 @@ function mergeIntoRegistry(extractedByAudience) {
 }
 
 
+/**
+ * تسجيل دخول يدوي مرئي لفئة واحدة وحفظ الجلسة في مجلدها الأساسي
+ * (moms_session أو supply_session) حتى تستخدمها حملات النشر لاحقًا.
+ * لا يُطلب أي بيانات اعتماد من الشات: المستخدم يكتبها بنفسه داخل المتصفح.
+ */
+async function loginAudience(audience, timeoutMinutes = 10) {
+    const sessionDir = path.join(ROOT, audience.key === 'moms' ? 'moms_session' : 'supply_session');
+    fs.mkdirSync(sessionDir, { recursive: true });
+    console.log(`\n🔐 [${audience.label}] فتح المتصفح المرئي لتسجيل الدخول يدويًا...`);
+    console.log(`💾 ستُحفظ الجلسة في: ${sessionDir}`);
+    console.log(`👤 سجّل دخول بحساب ${audience.label} بنفسك داخل النافذة (لا ترسل كلمات المرور في الشات).`);
+    const { browser, page } = await launchWithSession(sessionDir, false);
+    const startedAt = Date.now();
+    const deadline = startedAt + timeoutMinutes * 60 * 1000;
+    try {
+        await page.goto('https://www.facebook.com/login', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+        while (Date.now() < deadline) {
+            if (await isLoggedIn(page)) {
+                const cookies = await page.cookies('https://www.facebook.com');
+                const cUser = cookies.find((c) => c.name === 'c_user');
+                console.log(`✅ [${audience.label}] تم اكتشاف تسجيل الدخول بنجاح (c_user متاح${cUser ? ` — الحساب: ${cUser.value}` : ''}).`);
+                await sleep(3000);
+                return true;
+            }
+            await sleep(5000);
+        }
+        console.error(`⚠️ [${audience.label}] انتهت مهلة تسجيل الدخول (${timeoutMinutes} دقائق).`);
+        return false;
+    } finally {
+        await browser.close().catch(() => {});
+    }
+}
+
 async function main() {
     const args = process.argv.slice(2);
     const headless = !args.includes('--visible');
@@ -205,10 +270,22 @@ async function main() {
     if (args.includes('--moms')) audiences = AUDIENCES.filter((a) => a.key === 'moms');
     if (args.includes('--supply')) audiences = AUDIENCES.filter((a) => a.key === 'supply');
 
+    if (args.includes('--login')) {
+        for (const audience of audiences) {
+            const ok = await loginAudience(audience);
+            if (!ok) process.exitCode = 1;
+        }
+        return;
+    }
+
+    const pageIdIndex = args.indexOf('--page-id');
+    const pageId = pageIdIndex >= 0 ? String(args[pageIdIndex + 1] || '').trim() || null : null;
+    if (pageId) console.log(`🔀 وضع هوية الصفحة مفعّل: ${pageId} (groups/joins سيُستخرج تحت هوية الصفحة).`);
+
     const extracted = {};
     for (const audience of audiences) {
         try {
-            const groups = await extractFromSession(audience, headless);
+            const groups = await extractFromSession(audience, headless, pageId);
             extracted[audience.key] = groups;
             console.log(`🏁 [${audience.label}] انتهى الاستخراج: ${groups.length} جروب`);
         } catch (err) {
@@ -219,6 +296,7 @@ async function main() {
 
     const payload = {
         extractedAt: new Date().toISOString(),
+        pageIdentity: pageId,
         audiences: Object.fromEntries(
             Object.entries(extracted).map(([key, groups]) => [key, {
                 count: groups.length,
