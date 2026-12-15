@@ -37,7 +37,8 @@
     "export:research-importers": "node --env-file-if-exists=.env scripts/research_wet_wipes_importers.js",
     "tiktok:agent": "node --env-file-if-exists=.env scripts/agents/tiktok_agent.js",
     "easyorders:agent": "node --env-file-if-exists=.env scripts/agents/easyorders_agent.js",
-    "verquote:agent": "node --env-file-if-exists=.env scripts/agents/verquote_agent.js"
+    "verquote:agent": "node --env-file-if-exists=.env scripts/agents/verquote_agent.js",
+    "ungm:agent": "node --env-file-if-exists=.env scripts/agents/ungm_agent.js"
   },
   "engines": {
     "node": ">=22.20.0"
