@@ -154,5 +154,31 @@
     "firstInterestedAt": "2026-12-09T13:37:01.952Z",
     "lastInterestedAt": "2026-12-09T13:37:01.952Z",
     "status": "مهتم"
+  },
+  {
+    "chatId": "267632347447481@lid",
+    "phone": "267632347447481",
+    "name": "لا تقلق فأنت برعايه الله❤️",
+    "sector": "الفنادق والتوريدات",
+    "categoryLabel": "الفنادق والتوريدات",
+    "lastReply": "ابعت كتالوج",
+    "replyType": "catalog_interest",
+    "lastSentDate": "",
+    "firstInterestedAt": "2026-12-13T13:47:13.356Z",
+    "lastInterestedAt": "2026-12-13T13:47:13.356Z",
+    "status": "مهتم"
+  },
+  {
+    "chatId": "147442133639206@lid",
+    "phone": "147442133639206",
+    "name": "",
+    "sector": "الماميز والعمل من المنزل",
+    "categoryLabel": "الماميز والعمل من المنزل",
+    "lastReply": "انا كنت محتاجه شغل من البيت شغل تعبئه وتغليف اي حاجه تكون برده تعبئه وتغليف من البيت",
+    "replyType": "moms_affiliate",
+    "lastSentDate": "",
+    "firstInterestedAt": "2026-12-13T15:31:13.678Z",
+    "lastInterestedAt": "2026-12-13T15:31:13.678Z",
+    "status": "مهتم"
   }
 ]
