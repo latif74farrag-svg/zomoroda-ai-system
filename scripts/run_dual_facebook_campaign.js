@@ -1,4 +1,4 @@
-// Prepare the daily 15-group batches and publish them sequentially by audience.
+// Prepare the daily 25-group batches (per audience) and publish them sequentially by audience.
 // Usage: node scripts/run_dual_facebook_campaign.js
 
 const { spawnSync } = require('child_process');
@@ -13,12 +13,14 @@ function cairoDate() {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
+const DAILY_GROUP_LIMIT = facebookWarmupManager.DAILY_GROUP_LIMIT || 25;
+
 function hasDailyBatches(posts) {
   const channels = new Map(posts.map(post => [post.channelId, post]));
   return ['100090392977665', '61596440741975'].every(id => {
     const post = channels.get(id);
-    return post?.groupBatchLimit === 15
-      && (post.targetDestinations || []).filter(destination => destination.type === 'user_joined_group').length === 15;
+    return post?.groupBatchLimit === DAILY_GROUP_LIMIT
+      && (post.targetDestinations || []).filter(destination => destination.type === 'user_joined_group').length === DAILY_GROUP_LIMIT;
   });
 }
 
@@ -26,6 +28,7 @@ function runAudience(publisherScript, channel, targetMode) {
   const env = {
     ...process.env,
     TARGET_MODE: targetMode,
+    DAILY_GROUP_LIMIT: String(DAILY_GROUP_LIMIT),
     SESSION_DIR: path.join(__dirname, '..', `${targetMode}_session`),
   };
   const result = spawnSync(process.execPath, [publisherScript, '--publish-today', '--channel', channel], {
@@ -56,7 +59,7 @@ const today = cairoDate();
 const todayPosts = facebookWarmupManager.getTodayPosts(today);
 if (!hasDailyBatches(todayPosts)) {
   const batch = facebookWarmupManager.generateDailyPostsBatch(today, null, 'wholesale');
-  console.log(`Prepared ${batch.posts.length} posts and up to 15 group destinations per audience for ${today}.`);
+  console.log(`Prepared ${batch.posts.length} posts and up to ${DAILY_GROUP_LIMIT} group destinations per audience for ${today}.`);
 } else {
   console.log(`Using the existing daily Facebook schedule for ${today}.`);
 }

@@ -716,7 +716,8 @@ const platform = args.includes('--whatsapp') ? 'whatsapp' : 'facebook';
             console.log(`📋 إجمالي المنشورات المجدولة لليوم (${today}): ${todayPosts.length} منشور`);
 
             let totalPublishedThisSession = 0;
-            const MAX_SESSION_BATCH = 15; // حد أقصى 15 مجموعة في الجلسة الواحدة لمنع الحظر
+            // حد النشر اليومي على الجروبات لكل فئة: 25 جروب يوميًا (ماميز / توريدات) بنفس معدل الواتساب
+            const MAX_SESSION_BATCH = Number(process.env.DAILY_GROUP_LIMIT) > 0 ? Number(process.env.DAILY_GROUP_LIMIT) : 25;
 
             for (const post of todayPosts) {
                 if (totalPublishedThisSession >= MAX_SESSION_BATCH) break;

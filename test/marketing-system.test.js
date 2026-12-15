@@ -186,11 +186,12 @@ test('7. مدير إحماء فيسبوك: إدارة القنوات وحد من
     const uniqueSectors = new Set(sectorsUsed);
     assert.equal(sectorsUsed.length, uniqueSectors.size, 'يجب تدوير القطاعات بين القنوات لمنع التكرار');
 
-    // 6. تدوير 15 مجموعة يومياً مع عزل مجموعات التوريدات والماميز بين القناتين
+    // 6. تدوير 25 مجموعة يومياً مع عزل مجموعات التوريدات والماميز بين القناتين
     const hotelsBatch = facebookWarmupManager.generateDailyPostsBatch('2026-11-23', 1, 'hotels');
     const zomorodaHotelPost = hotelsBatch.posts.find(p => p.channelId === '100090392977665');
     const hotelDestinations = zomorodaHotelPost.targetDestinations.filter(d => d.type === 'user_joined_group');
-    assert.equal(hotelDestinations.length, 15, 'يجب ألا يتجاوز النشر 15 مجموعة توريدات يومياً');
+    assert.equal(facebookWarmupManager.DAILY_GROUP_LIMIT, 25, 'حد النشر اليومي على الجروبات يجب أن يكون 25');
+    assert.equal(hotelDestinations.length, 25, 'يجب ألا يتجاوز النشر 25 مجموعة توريدات يومياً');
     const nextHotelsBatch = facebookWarmupManager.generateDailyPostsBatch('2026-11-24', 1, 'hotels');
     const nextHotelPost = nextHotelsBatch.posts.find(p => p.channelId === '100090392977665');
     const nextHotelGroupIds = nextHotelPost.targetDestinations
@@ -201,6 +202,35 @@ test('7. مدير إحماء فيسبوك: إدارة القنوات وحد من
     const momsBatch = facebookWarmupManager.generateDailyPostsBatch('2026-11-23', 1, 'moms');
     const momsPost = momsBatch.posts.find(p => p.channelId === '61596440741975');
     const momsDestinations = momsPost.targetDestinations.filter(d => d.type === 'user_joined_group');
-    assert.equal(momsDestinations.length, 15, 'يجب ألا يتجاوز النشر 15 مجموعة ماميز يومياً');
+  assert.equal(momsDestinations.length, 25, 'يجب ألا يتجاوز النشر 25 مجموعة ماميز يومياً');
+
+  // 7. التدوير الدائم: 25 جروب/يوم لكل فئة بدون تداخل، وإعادة من الأول بعد استنفاد القائمة
+  const synthetic = Array.from({ length: 60 }, (_, i) => ({
+      id: String(1000 + i),
+      name: `جروب تجريبي ${i + 1}`,
+      url: `https://www.facebook.com/groups/${1000 + i}`,
+      sector: 'moms',
+  }));
+  const savedRotation = facebookWarmupManager.rotation;
+  try {
+      facebookWarmupManager.rotation = { cursors: {}, lastBatch: {} };
+      const day1 = facebookWarmupManager.selectDailyGroupBatch(synthetic, 'moms', '2030-01-01');
+      assert.equal(day1.groups.length, 25);
+      assert.equal(new Set(day1.groups.map(g => g.id)).size, 25, 'لا تكرار داخل اليوم الواحد');
+      const day2 = facebookWarmupManager.selectDailyGroupBatch(synthetic, 'moms', '2030-01-02');
+      assert.equal(day2.groups.length, 25);
+      assert.equal(day2.groups.filter(g => day1.groups.some(d => d.id === g.id)).length, 0, 'لا تداخل بين يومين متتاليين');
+      const day3 = facebookWarmupManager.selectDailyGroupBatch(synthetic, 'moms', '2030-01-03');
+      assert.equal(day3.groups.length, 25);
+      assert.equal(day3.wrapAround, true, 'الدفعة الثالثة تلف من آخر القائمة للأول');
+      assert.equal(day3.groups.filter(g => day1.groups.some(d => d.id === g.id)).length, 15, 'بعد استنفاد القائمة يعاد النشر من الأول');
+      // إعادة توليد نفس اليوم تعيد نفس الدفعة ولا تقدّم المؤشر
+      const again = facebookWarmupManager.selectDailyGroupBatch(synthetic, 'moms', '2030-01-03');
+      assert.deepEqual(again.groups.map(g => g.id), day3.groups.map(g => g.id));
+      assert.equal(again.reused, true);
+  } finally {
+      facebookWarmupManager.rotation = savedRotation;
+      facebookWarmupManager.saveRotation();
+  }
 });
 
