@@ -38,7 +38,8 @@
     "tiktok:agent": "node --env-file-if-exists=.env scripts/agents/tiktok_agent.js",
     "easyorders:agent": "node --env-file-if-exists=.env scripts/agents/easyorders_agent.js",
     "verquote:agent": "node --env-file-if-exists=.env scripts/agents/verquote_agent.js",
-    "ungm:agent": "node --env-file-if-exists=.env scripts/agents/ungm_agent.js"
+    "ungm:agent": "node --env-file-if-exists=.env scripts/agents/ungm_agent.js",
+    "inventory:restock-100": "node --env-file-if-exists=.env scripts/set_carton_stock.js 100"
   },
   "engines": {
     "node": ">=22.20.0"
