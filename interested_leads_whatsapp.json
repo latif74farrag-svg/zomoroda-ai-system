@@ -1,5 +1,57 @@
 [
   {
+    "chatId": "69849254514943@lid",
+    "phone": "69849254514943",
+    "name": ".",
+    "sector": "الفنادق والتوريدات",
+    "categoryLabel": "الفنادق والتوريدات",
+    "lastReply": "كتالوج",
+    "replyType": "catalog_interest",
+    "lastSentDate": "",
+    "firstInterestedAt": "2026-12-14T10:58:23.448Z",
+    "lastInterestedAt": "2026-12-14T10:58:23.425Z",
+    "status": "مهتم"
+  },
+  {
+    "chatId": "147442133639206@lid",
+    "phone": "147442133639206",
+    "name": "",
+    "sector": "الماميز والعمل من المنزل",
+    "categoryLabel": "الماميز والعمل من المنزل",
+    "lastReply": "انا كنت محتاجه شغل من البيت شغل تعبئه وتغليف اي حاجه تكون برده تعبئه وتغليف من البيت",
+    "replyType": "moms_affiliate",
+    "lastSentDate": "",
+    "firstInterestedAt": "2026-12-13T15:31:13.678Z",
+    "lastInterestedAt": "2026-12-13T15:31:13.678Z",
+    "status": "مهتم"
+  },
+  {
+    "chatId": "267632347447481@lid",
+    "phone": "267632347447481",
+    "name": "لا تقلق فأنت برعايه الله❤️",
+    "sector": "الفنادق والتوريدات",
+    "categoryLabel": "الفنادق والتوريدات",
+    "lastReply": "ابعت كتالوج",
+    "replyType": "catalog_interest",
+    "lastSentDate": "",
+    "firstInterestedAt": "2026-12-13T13:47:13.356Z",
+    "lastInterestedAt": "2026-12-13T13:47:13.332Z",
+    "status": "مهتم"
+  },
+  {
+    "chatId": "104724372140169@lid",
+    "phone": "104724372140169",
+    "name": "mar76192",
+    "sector": "الفنادق والتوريدات",
+    "categoryLabel": "الفنادق والتوريدات",
+    "lastReply": "كتالوج",
+    "replyType": "catalog_interest",
+    "lastSentDate": "",
+    "firstInterestedAt": "2026-12-09T13:37:01.952Z",
+    "lastInterestedAt": "2026-12-09T13:37:01.926Z",
+    "status": "مهتم"
+  },
+  {
     "chatId": "20474176241745@lid",
     "phone": "20474176241745",
     "name": "",
@@ -143,42 +195,16 @@
     "status": "مهتم"
   },
   {
-    "chatId": "104724372140169@lid",
-    "phone": "104724372140169",
-    "name": "mar76192",
+    "chatId": "9169939738779@lid",
+    "phone": "9169939738779",
+    "name": "مجدي",
     "sector": "الفنادق والتوريدات",
     "categoryLabel": "الفنادق والتوريدات",
-    "lastReply": "كتالوج",
+    "lastReply": "الاسعار",
     "replyType": "catalog_interest",
     "lastSentDate": "",
-    "firstInterestedAt": "2026-12-09T13:37:01.952Z",
-    "lastInterestedAt": "2026-12-09T13:37:01.952Z",
-    "status": "مهتم"
-  },
-  {
-    "chatId": "267632347447481@lid",
-    "phone": "267632347447481",
-    "name": "لا تقلق فأنت برعايه الله❤️",
-    "sector": "الفنادق والتوريدات",
-    "categoryLabel": "الفنادق والتوريدات",
-    "lastReply": "ابعت كتالوج",
-    "replyType": "catalog_interest",
-    "lastSentDate": "",
-    "firstInterestedAt": "2026-12-13T13:47:13.356Z",
-    "lastInterestedAt": "2026-12-13T13:47:13.356Z",
-    "status": "مهتم"
-  },
-  {
-    "chatId": "147442133639206@lid",
-    "phone": "147442133639206",
-    "name": "",
-    "sector": "الماميز والعمل من المنزل",
-    "categoryLabel": "الماميز والعمل من المنزل",
-    "lastReply": "انا كنت محتاجه شغل من البيت شغل تعبئه وتغليف اي حاجه تكون برده تعبئه وتغليف من البيت",
-    "replyType": "moms_affiliate",
-    "lastSentDate": "",
-    "firstInterestedAt": "2026-12-13T15:31:13.678Z",
-    "lastInterestedAt": "2026-12-13T15:31:13.678Z",
+    "firstInterestedAt": "2026-12-15T11:56:50.913Z",
+    "lastInterestedAt": "2026-12-15T11:56:50.913Z",
     "status": "مهتم"
   }
 ]

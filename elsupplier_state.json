@@ -1,46 +1,46 @@
 {
-  "offerCursor": 0,
-  "lastOfferRotationAt": "2026-12-01T15:13:38.000Z",
+  "offerCursor": 10,
+  "lastOfferRotationAt": "2026-12-15T15:45:48.339Z",
   "activeOfferProducts": [
     {
-      "productId": 29835,
-      "promotionId": 1946
+      "productId": 29746,
+      "promotionId": 1493
     },
     {
-      "productId": 29836,
-      "promotionId": 1945
+      "productId": 29747,
+      "promotionId": 1975
     },
     {
-      "productId": 36756,
-      "promotionId": 1947
+      "productId": 29748,
+      "promotionId": 1498
     },
     {
-      "productId": 36757,
-      "promotionId": 1948
+      "productId": 29749,
+      "promotionId": 1499
     },
     {
-      "productId": 36758,
-      "promotionId": 1949
+      "productId": 29750,
+      "promotionId": 1976
     },
     {
-      "productId": 36759,
-      "promotionId": 1950
+      "productId": 29751,
+      "promotionId": 1500
     },
     {
-      "productId": 36760,
-      "promotionId": 1951
+      "productId": 29752,
+      "promotionId": 1977
     },
     {
-      "productId": 36761,
-      "promotionId": 1952
+      "productId": 29753,
+      "promotionId": 1978
     },
     {
-      "productId": 36762,
-      "promotionId": 1953
+      "productId": 29754,
+      "promotionId": 1501
     },
     {
-      "productId": 36763,
-      "promotionId": 1954
+      "productId": 29755,
+      "promotionId": 1979
     }
   ],
   "repliedChatIds": [
@@ -48,5 +48,5 @@
     "84455:24 Nov 2:42 AM:عاوز 1كرتونه",
     "141893:10 Dec 2:24 PM:أ/ عبداللطيف فراج،\r\nاحصل على شريحة برايف"
   ],
-  "lastCheckedAt": "2026-12-13T22:31:41.769Z"
+  "lastCheckedAt": "2026-12-15T21:45:55.405Z"
 }
